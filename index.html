@@ -1,613 +1,577 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3433994424819467"
-     crossorigin="anonymous"></script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Talk to Smile – Free Random Chat with Strangers</title>
-  <meta name="description" content="Talk to Smile lets you chat with strangers through free text and voice chat. No registration needed. Start talking now.">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#080d1b">
-  <link rel="canonical" href="https://talktosmile.online/">
-
-  <!-- Favicons -->
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-  <!-- Social Media SEO -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Talk To Smile - Free Random Chat with Strangers">
-  <meta property="og:description" content="Meet new people with free random text and voice chat. No registration required.">
-  <meta property="og:url" content="https://talktosmile.online/">
-  <meta property="og:site_name" content="Talk To Smile">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Talk To Smile - Free Random Chat with Strangers">
-  <meta name="twitter:description" content="Meet new people with free random text and voice chat. No registration required.">
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      padding: 18px;
-      color: #f8fafc;
-      background:
-        radial-gradient(ellipse at 50% -10%, #173b70 0%, transparent 45%),
-        #080d1b;
-      font-family: Inter, Arial, Helvetica, sans-serif;
-    }
-
-    button, input {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: .5;
-      cursor: not-allowed;
-    }
-
-    button:focus-visible,
-    a:focus-visible {
-      outline: 2px solid #22d3ee;
-      outline-offset: 2px;
-    }
-
-    .container {
-      max-width: 1050px;
-      margin: auto;
-    }
-
-    /* HEADER */
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 5px 22px;
-      border-bottom: 1px solid #25334e;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 25px;
-      font-weight: 850;
-      letter-spacing: -1px;
-    }
-
-    .brand img {
-      width: 43px;
-      height: 43px;
-      object-fit: contain;
-      border-radius: 12px;
-    }
-
-    .brand span {
-      color: #22d3ee;
-    }
-
-    .free-label {
-      padding: 8px 15px;
-      color: #86efac;
-      background: #123326;
-      border: 1px solid #22543d;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    /* HERO */
-
-    .hero {
-      padding: 65px 12px 35px;
-      text-align: center;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      padding: 9px 18px;
-      margin-bottom: 24px;
-      color: #67e8f9;
-      background: #10243c;
-      border: 1px solid #164e63;
-      border-radius: 30px;
-      font-size: 13px;
-    }
-
-    h1 {
-      max-width: 850px;
-      margin: auto;
-      font-size: clamp(35px, 6vw, 62px);
-      font-weight: 900;
-      line-height: 1.12;
-      letter-spacing: -2px;
-    }
-
-    h1 span {
-      color: #22d3ee;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: 22px auto 0;
-      color: #a8b6ce;
-      font-size: 17px;
-      line-height: 1.8;
-    }
-
-    /* CHAT CARD */
-
-    .chat-card {
-      max-width: 820px;
-      margin: 20px auto;
-      padding: 30px;
-      background: rgba(18, 29, 51, .85);
-      border: 1px solid rgba(148, 163, 184, .18);
-      border-radius: 28px;
-      box-shadow: 0 25px 90px rgba(0, 0, 0, .35);
-      -webkit-backdrop-filter: blur(20px);
-      backdrop-filter: blur(20px);
-    }
-
-    .field-label {
-      display: block;
-      margin: 0 0 11px 4px;
-      color: #cbd5e1;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    #usernameInput {
-      width: 100%;
-      height: 58px;
-      padding: 0 18px;
-      color: white;
-      background: #080f20;
-      border: 1px solid #344966;
-      border-radius: 14px;
-      outline: none;
-      font-size: 16px;
-    }
-
-    #usernameInput:focus,
-    #msgInput:focus {
-      border-color: #22d3ee;
-      box-shadow: 0 0 0 3px rgba(34, 211, 238, .1);
-    }
-
-    /* ONLINE STATUS */
-
-    .status-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin: 25px 0;
-    }
-
-    .online-pill {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 17px;
-      color: #86efac;
-      background: rgba(22, 101, 52, .15);
-      border: 1px solid rgba(74, 222, 128, .2);
-      border-radius: 50px;
-      font-size: 14px;
-      font-weight: 750;
-    }
-
-    .online-dot {
-      width: 9px;
-      height: 9px;
-      background: #4ade80;
-      border-radius: 50%;
-      box-shadow: 0 0 13px #4ade80;
-    }
-
-    .status-top {
-      margin: 0 0 25px;
-    }
-
-    .online-dot {
-      animation: livePulse 1.6s ease-in-out infinite;
-    }
-
-    @keyframes livePulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: .45; transform: scale(.8); }
-    }
-
-    #status {
-      color: #93c5fd;
-      font-size: 14px;
-      text-align: right;
-    }
-
-    /* BUTTONS */
-
-    .button-group {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 16px 0;
-    }
-
-    .btn {
-      min-height: 54px;
-      padding: 0 22px;
-      border: 1px solid transparent;
-      border-radius: 14px;
-      color: white;
-      font-size: 14px;
-      font-weight: 800;
-      transition: transform .2s, filter .2s;
-    }
-
-    .btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      filter: brightness(1.15);
-    }
-
-    .btn:active:not(:disabled) {
-      transform: scale(.97);
-    }
-
-    .primary {
-      background: linear-gradient(135deg, #0891b2, #2563eb);
-      box-shadow: 0 8px 25px rgba(37, 99, 235, .23);
-    }
-
-    .next {
-      background: linear-gradient(135deg, #0e7490, #0891b2);
-    }
-
-    .danger {
-      background: linear-gradient(135deg, #dc2626, #991b1b);
-    }
-
-    .voice {
-      color: #bae6fd;
-      background: #182d4c;
-      border: 1px solid #34557e;
-    }
-
-    /* CHAT WINDOW */
-
-    .chat-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin: 30px 0 13px;
-      color: #e2e8f0;
-      font-size: 16px;
-      font-weight: 750;
-    }
-
-    .chat-heading small {
-      color: #94a3b8;
-      font-size: 12px;
-      font-weight: 400;
-    }
-
-    #chatBox {
-      height: 340px;
-      overflow-y: auto;
-      padding: 18px;
-      background: #080f20;
-      border: 1px solid #263e60;
-      border-radius: 18px;
-      text-align: left;
-      overflow-wrap: anywhere;
-    }
-
-    .chat-placeholder {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      color: #64748b;
-      text-align: center;
-    }
-
-    .chat-placeholder strong {
-      color: #cbd5e1;
-      font-size: 16px;
-    }
-
-    .chat-emoji {
-      font-size: 42px;
-    }
-
-    /* MESSAGE INPUT */
-
-    .message-area {
-      display: flex;
-      gap: 10px;
-      margin-top: 13px;
-    }
-
-    #msgInput {
-      flex: 1;
-      min-width: 0;
-      height: 54px;
-      padding: 0 16px;
-      color: white;
-      background: #080f20;
-      border: 1px solid #344966;
-      border-radius: 13px;
-      outline: none;
-      font-size: 16px; /* 16px prevents iOS zoom on focus */
-    }
-
-    #sendBtn {
-      height: 54px;
-      padding: 0 22px;
-      color: white;
-      background: linear-gradient(135deg, #0891b2, #2563eb);
-      border: none;
-      border-radius: 13px;
-      font-weight: 800;
-    }
-
-    #remoteAudio {
-      display: none;
-    }
-
-    /* FOOTER */
-
-    footer {
-      max-width: 820px;
-      margin: 35px auto 10px;
-      padding: 25px 10px;
-      border-top: 1px solid #25334e;
-      color: #71819c;
-      text-align: center;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    footer strong {
-      color: #22d3ee;
-    }
-
-    footer a {
-      color: #94a3b8;
-    }
-
-    footer a:hover {
-      color: #22d3ee;
-    }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 12px;
-      }
-
-      .brand {
-        font-size: 20px;
-      }
-
-      .brand img {
-        width: 38px;
-        height: 38px;
-      }
-
-      .hero {
-        padding: 45px 5px 25px;
-      }
-
-      .hero p {
-        font-size: 15px;
-      }
-
-      .chat-card {
-        padding: 19px 14px;
-        border-radius: 21px;
-      }
-
-      .status-row {
-        justify-content: center;
-      }
-
-      #status {
-        width: 100%;
-        text-align: center;
-      }
-
-      .button-group {
-        gap: 9px;
-      }
-
-      .btn {
-        flex: 1 1 42%;
-        padding: 0 10px;
-        font-size: 13px;
-      }
-
-      #chatBox {
-        height: 300px;
-      }
-
-      #sendBtn {
-        padding: 0 15px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .btn {
-        transition: none;
-      }
-
-      .online-dot {
-        animation: none;
-      }
-    }
-    
-    
-  </style>
-</head>
-
-<body>
-
-  <div class="container">
-
-    <header>
-      <div class="brand">
-        <img src="logo.png" alt="TalkToSmile Logo"
-             onerror="this.style.display='none'">
-        <span>Talk To Smile</span>
-      </div>
-
-      <div class="free-label">✦ FREE CHAT</div>
-    </header>
-
-    <section class="hero">
-      <div class="hero-tag">✦ Meet People • Make Friends</div>
-
-      <h1>
-        Your World. Your People.
-        <span>Just Start Talking.</span>
-      </h1>
-
-      <p>
-        Meet strangers, make new friends and enjoy free random
-        text and voice chat. No registration required.
-      </p>
-    </section>
-
-  <div class="welcome-note">
-    ✓ Free to Use &nbsp; • &nbsp; ✓ No Registration Required
-  </div>
-
-</section>
-
-    <main class="chat-card">
-   <div id="chatScreen" hidden>
-
-  <button id="backBtn" class="btn voice" type="button">
-    ← Back to Welcome
-  </button>
-      <div class="status-row status-top" data-nosnippet>
-        <div class="online-pill">
-          <span class="online-dot"></span>
-          <span>LIVE<span id="onlineWrap" hidden> · <span id="onlineCount">–</span> <span id="onlineLabel">Users Online</span></span></span>
-        </div>
-
-        <div id="status" role="status" aria-live="polite">
-          Status: Connecting...
-        </div>
-      </div>
-
-      <label class="field-label" for="usernameInput">
-        Your Chat Nickname
-      </label>
-
-      <input
-        type="text"
-        id="usernameInput"
-        placeholder="Enter your username"
-        maxlength="20"
-        autocomplete="off"
-      >
-
-      <div class="button-group">
-        <button class="btn primary" id="startBtn" type="button">
-          🚀 Start Chat
-        </button>
-
-        <button class="btn next" id="nextBtn" type="button">
-          ⏭ Next Stranger
-        </button>
-
-        <button class="btn danger" id="disconnectBtn" type="button">
-          ✕ Disconnect
-        </button>
-      </div>
-
-      <div class="button-group">
-        <button class="btn voice" id="voiceBtn" type="button">
-          🎙 Start Voice
-        </button>
-
-        <button class="btn voice" id="muteBtn" type="button">
-          🔊 Mute
-        </button>
-
-        <button class="btn voice" id="endVoiceBtn" type="button">
-          📞 End Voice
-        </button>
-      </div>
-
-      <audio id="remoteAudio" autoplay playsinline></audio>
-
-      <div class="chat-heading">
-        <span>💬 Live Messages</span>
-        <small>Be kind and stay safe</small>
-      </div>
-
-      <div id="chatBox" role="log" aria-live="polite" aria-label="Chat messages">
-        <div class="chat-placeholder">
-          <div class="chat-emoji" aria-hidden="true">💬</div>
-          <strong>Your conversation starts here</strong>
-          <span>Press Start Chat to meet someone new.</span>
-        </div>
-      </div>
-
-      <div class="message-area">
-        <input
-          type="text"
-          id="msgInput"
-          placeholder="Write a message..."
-          maxlength="500"
-          autocomplete="off"
-          aria-label="Type your message"
-        >
-
-        <button id="sendBtn" type="button">
-          Send ➤
-        </button>
-      </div>
-
-    </main>
-  </div>
-    <footer>
-      <strong>Talk To Smile</strong> — Chat • Meet • Be Yourself<br>
-      Free random text and voice chat. No registration required.<br>
-      You must be 18 or older to use this site. Never share personal information with strangers.<br>
-      <a href="about.html">About</a> |
-      <a href="privacy.html">Privacy Policy</a> |
-      <a href="terms.html">Terms &amp; Conditions</a><br>
-      © 2026 Talk To Smile. All rights reserved.
-    </footer>
-
-  </div>
-
-  <!-- IMPORTANT: script.js uses ES module imports -->
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3433994424819467"  
+     crossorigin="anonymous"></script>  
+  <meta charset="UTF-8">  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">    <title>Talk to Smile – Free Random Chat with Strangers</title>  
+  <meta name="description" content="Talk to Smile lets you chat with strangers through free text and voice chat. No registration needed. Start talking now.">  
+  <meta name="robots" content="index, follow">  
+  <meta name="theme-color" content="#080d1b">  
+  <link rel="canonical" href="https://talktosmile.online/">    <!-- Favicons -->    <link rel="icon" href="/favicon.ico" sizes="any">  
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">  
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">  
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">  
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">  
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">    <!-- Social Media SEO -->    <meta property="og:type" content="website">  
+  <meta property="og:title" content="Talk To Smile - Free Random Chat with Strangers">  
+  <meta property="og:description" content="Meet new people with free random text and voice chat. No registration required.">  
+  <meta property="og:url" content="https://talktosmile.online/">  
+  <meta property="og:site_name" content="Talk To Smile">  
+  <meta name="twitter:card" content="summary">  
+  <meta name="twitter:title" content="Talk To Smile - Free Random Chat with Strangers">  
+  <meta name="twitter:description" content="Meet new people with free random text and voice chat. No registration required.">    <style>  
+    * {  
+      margin: 0;  
+      padding: 0;  
+      box-sizing: border-box;  
+    }  
   
-  <script type="module" src="script.js?v=8"></script>
+    body {  
+      min-height: 100vh;  
+      min-height: 100dvh;  
+      padding: 18px;  
+      color: #f8fafc;  
+      background:  
+        radial-gradient(ellipse at 50% -10%, #173b70 0%, transparent 45%),  
+        #080d1b;  
+      font-family: Inter, Arial, Helvetica, sans-serif;  
+    }  
+  
+    button, input {  
+      font: inherit;  
+    }  
+  
+    button {  
+      cursor: pointer;  
+    }  
+  
+    button:disabled {  
+      opacity: .5;  
+      cursor: not-allowed;  
+    }  
+  
+    button:focus-visible,  
+    a:focus-visible {  
+      outline: 2px solid #22d3ee;  
+      outline-offset: 2px;  
+    }  
+  
+    .container {  
+      max-width: 1050px;  
+      margin: auto;  
+    }  
+  
+    /* HEADER */  
+  
+    header {  
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+      padding: 12px 5px 22px;  
+      border-bottom: 1px solid #25334e;  
+    }  
+  
+    .brand {  
+      display: flex;  
+      align-items: center;  
+      gap: 12px;  
+      font-size: 25px;  
+      font-weight: 850;  
+      letter-spacing: -1px;  
+    }  
+  
+    .brand img {  
+      width: 43px;  
+      height: 43px;  
+      object-fit: contain;  
+      border-radius: 12px;  
+    }  
+  
+    .brand span {  
+      color: #22d3ee;  
+    }  
+  
+    .free-label {  
+      padding: 8px 15px;  
+      color: #86efac;  
+      background: #123326;  
+      border: 1px solid #22543d;  
+      border-radius: 30px;  
+      font-size: 12px;  
+      font-weight: 800;  
+    }  
+  
+    /* HERO */  
+  
+    .hero {  
+      padding: 65px 12px 35px;  
+      text-align: center;  
+    }  
+  
+    .hero-tag {  
+      display: inline-block;  
+      padding: 9px 18px;  
+      margin-bottom: 24px;  
+      color: #67e8f9;  
+      background: #10243c;  
+      border: 1px solid #164e63;  
+      border-radius: 30px;  
+      font-size: 13px;  
+    }  
+  
+    h1 {  
+      max-width: 850px;  
+      margin: auto;  
+      font-size: clamp(35px, 6vw, 62px);  
+      font-weight: 900;  
+      line-height: 1.12;  
+      letter-spacing: -2px;  
+    }  
+  
+    h1 span {  
+      color: #22d3ee;  
+    }  
+  
+    .hero p {  
+      max-width: 650px;  
+      margin: 22px auto 0;  
+      color: #a8b6ce;  
+      font-size: 17px;  
+      line-height: 1.8;  
+    }  
+  
+    /* CHAT CARD */  
+  
+    .chat-card {  
+      max-width: 820px;  
+      margin: 20px auto;  
+      padding: 30px;  
+      background: rgba(18, 29, 51, .85);  
+      border: 1px solid rgba(148, 163, 184, .18);  
+      border-radius: 28px;  
+      box-shadow: 0 25px 90px rgba(0, 0, 0, .35);  
+      -webkit-backdrop-filter: blur(20px);  
+      backdrop-filter: blur(20px);  
+    }  
+  
+    .field-label {  
+      display: block;  
+      margin: 0 0 11px 4px;  
+      color: #cbd5e1;  
+      font-size: 13px;  
+      font-weight: 700;  
+    }  
+  
+    #usernameInput {  
+      width: 100%;  
+      height: 58px;  
+      padding: 0 18px;  
+      color: white;  
+      background: #080f20;  
+      border: 1px solid #344966;  
+      border-radius: 14px;  
+      outline: none;  
+      font-size: 16px;  
+    }  
+  
+    #usernameInput:focus,  
+    #msgInput:focus {  
+      border-color: #22d3ee;  
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, .1);  
+    }  
+  
+    /* ONLINE STATUS */  
+  
+    .status-row {  
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+      flex-wrap: wrap;  
+      gap: 15px;  
+      margin: 25px 0;  
+    }  
+  
+    .online-pill {  
+      display: flex;  
+      align-items: center;  
+      gap: 10px;  
+      padding: 12px 17px;  
+      color: #86efac;  
+      background: rgba(22, 101, 52, .15);  
+      border: 1px solid rgba(74, 222, 128, .2);  
+      border-radius: 50px;  
+      font-size: 14px;  
+      font-weight: 750;  
+    }  
+  
+    .online-dot {  
+      width: 9px;  
+      height: 9px;  
+      background: #4ade80;  
+      border-radius: 50%;  
+      box-shadow: 0 0 13px #4ade80;  
+    }  
+  
+    .status-top {  
+      margin: 0 0 25px;  
+    }  
+  
+    .online-dot {  
+      animation: livePulse 1.6s ease-in-out infinite;  
+    }  
+  
+    @keyframes livePulse {  
+      0%, 100% { opacity: 1; transform: scale(1); }  
+      50% { opacity: .45; transform: scale(.8); }  
+    }  
+  
+    #status {  
+      color: #93c5fd;  
+      font-size: 14px;  
+      text-align: right;  
+    }  
+  
+    /* BUTTONS */  
+  
+    .button-group {  
+      display: flex;  
+      justify-content: center;  
+      flex-wrap: wrap;  
+      gap: 12px;  
+      margin: 16px 0;  
+    }  
+  
+    .btn {  
+      min-height: 54px;  
+      padding: 0 22px;  
+      border: 1px solid transparent;  
+      border-radius: 14px;  
+      color: white;  
+      font-size: 14px;  
+      font-weight: 800;  
+      transition: transform .2s, filter .2s;  
+    }  
+  
+    .btn:hover:not(:disabled) {  
+      transform: translateY(-2px);  
+      filter: brightness(1.15);  
+    }  
+  
+    .btn:active:not(:disabled) {  
+      transform: scale(.97);  
+    }  
+  
+    .primary {  
+      background: linear-gradient(135deg, #0891b2, #2563eb);  
+      box-shadow: 0 8px 25px rgba(37, 99, 235, .23);  
+    }  
+  
+    .next {  
+      background: linear-gradient(135deg, #0e7490, #0891b2);  
+    }  
+  
+    .danger {  
+      background: linear-gradient(135deg, #dc2626, #991b1b);  
+    }  
+  
+    .voice {  
+      color: #bae6fd;  
+      background: #182d4c;  
+      border: 1px solid #34557e;  
+    }  
+  
+    /* CHAT WINDOW */  
+  
+    .chat-heading {  
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+      gap: 10px;  
+      margin: 30px 0 13px;  
+      color: #e2e8f0;  
+      font-size: 16px;  
+      font-weight: 750;  
+    }  
+  
+    .chat-heading small {  
+      color: #94a3b8;  
+      font-size: 12px;  
+      font-weight: 400;  
+    }  
+  
+    #chatBox {  
+      height: 340px;  
+      overflow-y: auto;  
+      padding: 18px;  
+      background: #080f20;  
+      border: 1px solid #263e60;  
+      border-radius: 18px;  
+      text-align: left;  
+      overflow-wrap: anywhere;  
+    }  
+  
+    .chat-placeholder {  
+      height: 100%;  
+      display: flex;  
+      flex-direction: column;  
+      justify-content: center;  
+      align-items: center;  
+      gap: 12px;  
+      color: #64748b;  
+      text-align: center;  
+    }  
+  
+    .chat-placeholder strong {  
+      color: #cbd5e1;  
+      font-size: 16px;  
+    }  
+  
+    .chat-emoji {  
+      font-size: 42px;  
+    }  
+  
+    /* MESSAGE INPUT */  
+  
+    .message-area {  
+      display: flex;  
+      gap: 10px;  
+      margin-top: 13px;  
+    }  
+  
+    #msgInput {  
+      flex: 1;  
+      min-width: 0;  
+      height: 54px;  
+      padding: 0 16px;  
+      color: white;  
+      background: #080f20;  
+      border: 1px solid #344966;  
+      border-radius: 13px;  
+      outline: none;  
+      font-size: 16px; /* 16px prevents iOS zoom on focus */  
+    }  
+  
+    #sendBtn {  
+      height: 54px;  
+      padding: 0 22px;  
+      color: white;  
+      background: linear-gradient(135deg, #0891b2, #2563eb);  
+      border: none;  
+      border-radius: 13px;  
+      font-weight: 800;  
+    }  
+  
+    #remoteAudio {  
+      display: none;  
+    }  
+  
+    /* FOOTER */  
+  
+    footer {  
+      max-width: 820px;  
+      margin: 35px auto 10px;  
+      padding: 25px 10px;  
+      border-top: 1px solid #25334e;  
+      color: #71819c;  
+      text-align: center;  
+      font-size: 13px;  
+      line-height: 1.8;  
+    }  
+  
+    footer strong {  
+      color: #22d3ee;  
+    }  
+  
+    footer a {  
+      color: #94a3b8;  
+    }  
+  
+    footer a:hover {  
+      color: #22d3ee;  
+    }  
+  
+    @media (max-width: 600px) {  
+      body {  
+        padding: 12px;  
+      }  
+  
+      .brand {  
+        font-size: 20px;  
+      }  
+  
+      .brand img {  
+        width: 38px;  
+        height: 38px;  
+      }  
+  
+      .hero {  
+        padding: 45px 5px 25px;  
+      }  
+  
+      .hero p {  
+        font-size: 15px;  
+      }  
+  
+      .chat-card {  
+        padding: 19px 14px;  
+        border-radius: 21px;  
+      }  
+  
+      .status-row {  
+        justify-content: center;  
+      }  
+  
+      #status {  
+        width: 100%;  
+        text-align: center;  
+      }  
+  
+      .button-group {  
+        gap: 9px;  
+      }  
+  
+      .btn {  
+        flex: 1 1 42%;  
+        padding: 0 10px;  
+        font-size: 13px;  
+      }  
+  
+      #chatBox {  
+        height: 300px;  
+      }  
+  
+      #sendBtn {  
+        padding: 0 15px;  
+      }  
+    }  
+  
+    @media (prefers-reduced-motion: reduce) {  
+      .btn {  
+        transition: none;  
+      }  
+  
+      .online-dot {  
+        animation: none;  
+      }  
+    }  
+  </style>  </head>  <body>    <div class="container">  <header>  
+  <div class="brand">  
+    <img src="logo.png" alt="TalkToSmile Logo"  
+         onerror="this.style.display='none'">  
+    <span>Talk To Smile</span>  
+  </div>  
 
-</body>
+  <div class="free-label">✦ FREE CHAT</div>  
+</header>  
+
+<section class="hero">  
+  <div class="hero-tag">✦ Meet People • Make Friends</div>  
+
+  <h1>  
+    Your World. Your People.  
+    <span>Just Start Talking.</span>  
+  </h1>  
+
+  <p>  
+    Meet strangers, make new friends and enjoy free random  
+    text and voice chat. No registration required.  
+  </p>  
+</section>  
+
+<main class="chat-card">  
+
+  <div class="status-row status-top" data-nosnippet>  
+    <div class="online-pill">  
+      <span class="online-dot"></span>  
+      <span>LIVE<span id="onlineWrap" hidden> · <span id="onlineCount">–</span> <span id="onlineLabel">Users Online</span></span></span>  
+    </div>  
+
+    <div id="status" role="status" aria-live="polite">  
+      Status: Connecting...  
+    </div>  
+  </div>  
+
+  <label class="field-label" for="usernameInput">  
+    Your Chat Nickname  
+  </label>  
+
+  <input  
+    type="text"  
+    id="usernameInput"  
+    placeholder="Enter your username"  
+    maxlength="20"  
+    autocomplete="off"  
+  >  
+
+  <div class="button-group">  
+    <button class="btn primary" id="startBtn" type="button">  
+      🚀 Start Chat  
+    </button>  
+
+    <button class="btn next" id="nextBtn" type="button">  
+      ⏭ Next Stranger  
+    </button>  
+
+    <button class="btn danger" id="disconnectBtn" type="button">  
+      ✕ Disconnect  
+    </button>  
+  </div>  
+
+  <div class="button-group">  
+    <button class="btn voice" id="voiceBtn" type="button">  
+      🎙 Start Voice  
+    </button>  
+
+    <button class="btn voice" id="muteBtn" type="button">  
+      🔊 Mute  
+    </button>  
+
+    <button class="btn voice" id="endVoiceBtn" type="button">  
+      📞 End Voice  
+    </button>  
+  </div>  
+
+  <audio id="remoteAudio" autoplay playsinline></audio>  
+
+  <div class="chat-heading">  
+    <span>💬 Live Messages</span>  
+    <small>Be kind and stay safe</small>  
+  </div>  
+
+  <div id="chatBox" role="log" aria-live="polite" aria-label="Chat messages">  
+    <div class="chat-placeholder">  
+      <div class="chat-emoji" aria-hidden="true">💬</div>  
+      <strong>Your conversation starts here</strong>  
+      <span>Press Start Chat to meet someone new.</span>  
+    </div>  
+  </div>  
+
+  <div class="message-area">  
+    <input  
+      type="text"  
+      id="msgInput"  
+      placeholder="Write a message..."  
+      maxlength="500"  
+      autocomplete="off"  
+      aria-label="Type your message"  
+    >  
+
+    <button id="sendBtn" type="button">  
+      Send ➤  
+    </button>  
+  </div>  
+
+</main>  
+
+<footer>  
+  <strong>Talk To Smile</strong> — Chat • Meet • Be Yourself<br>  
+  Free random text and voice chat. No registration required.<br>  
+  You must be 18 or older to use this site. Never share personal information with strangers.<br>  
+  <a href="about.html">About</a> |  
+  <a href="privacy.html">Privacy Policy</a> |  
+  <a href="terms.html">Terms &amp; Conditions</a><br>  
+  © 2026 Talk To Smile. All rights reserved.  
+</footer>
+
+  </div>    <!-- IMPORTANT: script.js uses ES module imports -->    <script type="module" src="script.js?v=8"></script>  </body>  
 </html>
