@@ -734,62 +734,6 @@
 
   <!-- IMPORTANT: script.js uses ES module imports -->
   
-const welcomeScreen = document.getElementById("welcomeScreen");
-const chatScreen = document.getElementById("chatScreen");
-
-const textModeBtn = document.getElementById("textModeBtn");
-const voiceModeBtn = document.getElementById("voiceModeBtn");
-const backBtn = document.getElementById("backBtn");
-
-const voiceControls = document.getElementById("voiceBtn").parentElement;
-const textElements = document.querySelectorAll(
-  ".chat-heading, #chatBox, .message-area"
-);
-
-function openChatMode(mode) {
-  welcomeScreen.hidden = true;
-  chatScreen.hidden = false;
-
-  if (mode === "text") {
-    voiceControls.hidden = true;
-
-    textElements.forEach(el => el.hidden = false);
-
-    document.getElementById("startBtn").textContent = "🚀 Start Chat";
-  }
-
-  if (mode === "voice") {
-    voiceControls.hidden = false;
-
-    textElements.forEach(el => el.hidden = true);
-
-    document.getElementById("startBtn").textContent = "🚀 Find Stranger";
-  }
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-textModeBtn.addEventListener("click", () => {
-  openChatMode("text");
-});
-
-voiceModeBtn.addEventListener("click", () => {
-  openChatMode("voice");
-});
-
-backBtn.addEventListener("click", () => {
-  const disconnectBtn = document.getElementById("disconnectBtn");
-
-  if (!disconnectBtn.disabled) {
-    disconnectBtn.click();
-  }
-
-  chatScreen.hidden = true;
-  welcomeScreen.hidden = false;
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
-  
   <script type="module" src="script.js?v=8"></script>
 
 </body>
