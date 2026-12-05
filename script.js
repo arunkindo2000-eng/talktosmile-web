@@ -85,6 +85,8 @@ const remoteAudio = $("remoteAudio");
 const chatBox = $("chatBox");
 const msgInput = $("msgInput");
 const sendBtn = $("sendBtn");
+const prefs = window.TTS_PREFS || { mode: "text", type: "1to1", country: "ANY" };
+const partnerCountryEl = $("partnerCountry");
 
 // ======================================
 // STATE
@@ -317,7 +319,7 @@ function startChat() {
   }
 
   resetChatBox("Looking for someone to talk to...");
-  socket.emit("start-chat", { username });
+  socket.emit("start-chat", { username, mode: prefs.mode, type: prefs.type, country: prefs.country });
   track("chat_start");
   setState("waiting");
   setStatus("Searching for a stranger...");
@@ -392,6 +394,7 @@ socket.on("waiting", () => {
 socket.on("matched", (data) => {
   roomId = data.roomId;
   partnerName = data.username || "Stranger";
+  if (partnerCountryEl) partnerCountryEl.textContent = data.country ? "Talking to: " + data.country : "";
 
   resetChatBox(`You are now connected with ${partnerName}. Say hi! 👋`);
   setState("chatting");
