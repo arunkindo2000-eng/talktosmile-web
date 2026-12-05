@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3433994424819467" crossorigin="anonymous"></script>
+<title>Chat Settings | Talk To Smile</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#080d1b">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--a:#22d3ee}
+body{min-height:100vh;min-height:100dvh;padding:18px;color:#f8fafc;background:radial-gradient(ellipse at 50% -10%,#173b70 0%,transparent 45%),#080d1b;font-family:Inter,Arial,Helvetica,sans-serif}
+body.voice{--a:#a78bfa}body.video{--a:#f472b6}
+.wrap{max-width:620px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 4px 18px}
+.top a{color:#94a3b8;text-decoration:none;font-size:14px;font-weight:700}
+.brand{color:var(--a)!important;font-size:20px!important;font-weight:850!important}
+.panel{padding:30px 24px;background:rgba(18,29,51,.85);border:1px solid rgba(148,163,184,.18);border-top:4px solid var(--a);border-radius:26px;box-shadow:0 25px 90px rgba(0,0,0,.35)}
+.head{text-align:center;margin-bottom:24px}
+.ico{font-size:52px;display:block;margin-bottom:8px}
+h1{font-size:28px;font-weight:900;letter-spacing:-1px}
+.sub{color:#a8b6ce;font-size:14px;margin-top:6px;line-height:1.7}
+h2{margin:22px 0 10px;font-size:14px;color:#cbd5e1;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{position:relative;display:block;padding:16px 12px;text-align:center;background:#101d35;border:1px solid #344966;border-radius:16px;cursor:pointer;transition:.2s}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt b{display:block;font-size:16px;margin-bottom:4px}
+.opt small{color:#94a3b8;font-size:12px;line-height:1.5}
+.opt:has(input:checked){border-color:var(--a);background:#142847;box-shadow:0 0 0 2px color-mix(in srgb,var(--a) 30%,transparent)}
+.opt:has(input:focus-visible){outline:2px solid var(--a);outline-offset:2px}
+.opt.off{opacity:.55;cursor:not-allowed}
+.badge{display:inline-block;margin-top:6px;padding:2px 9px;font-size:10.5px;font-weight:700;color:#fde68a;background:#3b2f0b;border:1px solid #6b5514;border-radius:20px}
+select{width:100%;height:54px;padding:0 14px;color:#fff;background:#080f20;border:1px solid #344966;border-radius:14px;font-size:16px;outline:none}
+select:focus{border-color:var(--a)}
+.go{display:block;width:100%;margin-top:26px;padding:17px;color:#080d1b;background:var(--a);border:none;border-radius:14px;font-size:15px;font-weight:900;cursor:pointer}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.note{margin-top:14px;text-align:center;color:#71819c;font-size:12.5px;line-height:1.7}
+.note a{color:#94a3b8}
+@media(max-width:480px){.opts{grid-template-columns:1fr}.panel{padding:24px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="/">← Back</a><a class="brand" href="/">Talk To Smile</a></div>
+<main class="panel">
+<div class="head">
+<span class="ico" id="ico" aria-hidden="true">💬</span>
+<h1 id="ttl">Text Chat</h1>
+<p class="sub" id="sub">Choose how you want to chat.</p>
+</div>
+
+<h2>Who do you want to talk to?</h2>
+<div class="opts">
+<label class="opt"><input type="radio" name="type" value="1to1" checked><b>1-to-1</b><small>Meet one stranger at a time</small></label>
+<label class="opt off"><input type="radio" name="type" value="group" disabled><b>Group Chat</b><small>Many people in one room</small><span class="badge">Coming Soon</span></label>
+</div>
+
+<h2>Country</h2>
+<select id="country" aria-label="Choose a country">
+<option value="ANY">🌍 Anywhere (fastest match)</option>
+<option value="IN">🇮🇳 India</option><option value="US">🇺🇸 United States</option><option value="GB">🇬🇧 United Kingdom</option>
+<option value="PK">🇵🇰 Pakistan</option><option value="BD">🇧🇩 Bangladesh</option><option value="NP">🇳🇵 Nepal</option><option value="LK">🇱🇰 Sri Lanka</option>
+<option value="AE">🇦🇪 United Arab Emirates</option><option value="SA">🇸🇦 Saudi Arabia</option><option value="CA">🇨🇦 Canada</option><option value="AU">🇦🇺 Australia</option>
+<option value="DE">🇩🇪 Germany</option><option value="FR">🇫🇷 France</option><option value="TR">🇹🇷 Turkey</option><option value="EG">🇪🇬 Egypt</option>
+<option value="NG">🇳🇬 Nigeria</option><option value="ZA">🇿🇦 South Africa</option><option value="BR">🇧🇷 Brazil</option><option value="PH">🇵🇭 Philippines</option>
+<option value="ID">🇮🇩 Indonesia</option><option value="MY">🇲🇾 Malaysia</option><option value="SG">🇸🇬 Singapore</option>
+</select>
+
+<button class="go" id="go" type="button">START CHAT →</button>
+<p class="note" id="note">By continuing you confirm you are 18+ and agree to our <a href="terms.html">Terms</a>. Never share personal information.</p>
+</main>
+</div>
+<script>
+(function(){
+var M={
+text:{i:'💬',t:'Text Chat',s:'Chat with strangers through instant messages.',b:'START TEXT CHAT →'},
+voice:{i:'🎙️',t:'Voice Chat',s:'Talk with strangers using your voice. You will be asked to allow your microphone.',b:'START VOICE CHAT →'},
+video:{i:'🎥',t:'Video Chat',s:'Face-to-face chat is coming soon.',b:'COMING SOON'}
+};
+var mode=new URLSearchParams(location.search).get('mode');
+if(!M[mode])mode='text';
+var m=M[mode];
+document.body.className=mode;
+document.title=m.t+' Settings | Talk To Smile';
+document.getElementById('ico').textContent=m.i;
+document.getElementById('ttl').textContent=m.t;
+document.getElementById('sub').textContent=m.s;
+var go=document.getElementById('go');
+go.textContent=m.b;
+if(mode==='video')go.disabled=true;
+go.addEventListener('click',function(){
+var type=document.querySelector('input[name=type]:checked').value;
+var c=document.getElementById('country').value;
+try{sessionStorage.setItem('tts_prefs',JSON.stringify({mode:mode,type:type,country:c}))}catch(e){}
+location.href='chat.html?mode='+mode+'&type='+type+'&country='+c;
+});
+})();
+</script>
+</body>
+</html>
