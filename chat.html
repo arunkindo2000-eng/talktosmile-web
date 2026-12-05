@@ -112,11 +112,13 @@ var q=new URLSearchParams(location.search);
 var mode=q.get('mode')==='voice'?'voice':'text';
 var c=(q.get('country')||'ANY').toUpperCase();
 if(!/^[A-Z]{2,3}$/.test(c))c='ANY';
-window.TTS_PREFS={mode:mode,type:'1to1',country:c};
+var me=(q.get('me')||'ANY').toUpperCase();
+if(!/^[A-Z]{2,3}$/.test(me))me='ANY';
+window.TTS_PREFS={mode:mode,type:'1to1',country:c,me:me};
 var N={ANY:'🌍 Anywhere',IN:'🇮🇳 India',US:'🇺🇸 United States',GB:'🇬🇧 United Kingdom',PK:'🇵🇰 Pakistan',BD:'🇧🇩 Bangladesh',NP:'🇳🇵 Nepal',LK:'🇱🇰 Sri Lanka',AE:'🇦🇪 UAE',SA:'🇸🇦 Saudi Arabia',CA:'🇨🇦 Canada',AU:'🇦🇺 Australia',DE:'🇩🇪 Germany',FR:'🇫🇷 France',TR:'🇹🇷 Turkey',EG:'🇪🇬 Egypt',NG:'🇳🇬 Nigeria',ZA:'🇿🇦 South Africa',BR:'🇧🇷 Brazil',PH:'🇵🇭 Philippines',ID:'🇮🇩 Indonesia',MY:'🇲🇾 Malaysia',SG:'🇸🇬 Singapore'};
 var $=function(i){return document.getElementById(i)};
 document.body.className=mode;
-$('countryChip').textContent=N[c]||'🌍 Anywhere';
+$('countryChip').textContent=(c==='ANY'?'':'Talk to: ')+(N[c]||'🌍 Anywhere');
 $('back').href='setup.html?mode='+mode;
 if(mode==='voice'){
 $('ico').textContent='🎙️';$('ttl').textContent='Voice Chat';document.title='Voice Chat | Talk To Smile';
