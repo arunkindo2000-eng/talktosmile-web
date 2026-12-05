@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3433994424819467" crossorigin="anonymous"></script>
+<title>Chat | Talk To Smile</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#080d1b">
+<link rel="canonical" href="https://talktosmile.online/chat.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--a:#22d3ee}
+body{min-height:100vh;min-height:100dvh;padding:16px;color:#f8fafc;background:radial-gradient(ellipse at 50% -10%,#173b70 0%,transparent 45%),#080d1b;font-family:Inter,Arial,Helvetica,sans-serif}
+body.voice{--a:#a78bfa}
+[hidden]{display:none!important}
+button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+.wrap{max-width:760px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:6px 4px 14px}
+.top a{color:#94a3b8;text-decoration:none;font-size:14px;font-weight:700}
+.top .brand{color:var(--a);font-size:20px;font-weight:850}
+.card{padding:26px 22px;background:rgba(18,29,51,.85);border:1px solid rgba(148,163,184,.18);border-top:4px solid var(--a);border-radius:26px;box-shadow:0 25px 90px rgba(0,0,0,.35)}
+.head{text-align:center;margin-bottom:16px}
+.ico{font-size:44px;display:block}
+h1{font-size:26px;font-weight:900;letter-spacing:-1px;margin-top:4px}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{padding:6px 14px;font-size:12.5px;font-weight:700;color:#e2e8f0;background:#101d35;border:1px solid #344966;border-radius:30px}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
+.pill{display:flex;align-items:center;gap:9px;padding:10px 15px;color:#86efac;background:rgba(22,101,52,.15);border:1px solid rgba(74,222,128,.2);border-radius:50px;font-size:13px;font-weight:750}
+.dot{width:9px;height:9px;background:#4ade80;border-radius:50%;box-shadow:0 0 13px #4ade80;animation:p 1.6s ease-in-out infinite}
+@keyframes p{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+#status{color:#93c5fd;font-size:13.5px}
+.pc{min-height:22px;margin-bottom:8px;color:var(--a);font-size:14px;font-weight:800;text-align:center}
+label.f{display:block;margin:6px 0 8px 4px;color:#cbd5e1;font-size:13px;font-weight:700}
+#usernameInput,#msgInput{width:100%;height:54px;padding:0 16px;color:#fff;background:#080f20;border:1px solid #344966;border-radius:14px;outline:none;font-size:16px}
+#usernameInput:focus,#msgInput:focus{border-color:var(--a)}
+.bg{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:14px 0}
+.btn{min-height:52px;padding:0 20px;color:#fff;border:1px solid transparent;border-radius:14px;font-size:14px;font-weight:800}
+.primary{background:linear-gradient(135deg,#0891b2,#2563eb)}
+.next{background:linear-gradient(135deg,#0e7490,#0891b2)}
+.danger{background:linear-gradient(135deg,#dc2626,#991b1b)}
+.vb{color:#ddd6fe;background:#241b45;border:1px solid #4c3d8f}
+body.voice #voiceBtn{flex:1 1 100%;min-height:64px;font-size:17px;color:#fff;background:linear-gradient(135deg,#7c3aed,#a855f7);border:none}
+.ch{display:flex;justify-content:space-between;margin:20px 0 10px;color:#e2e8f0;font-size:15px;font-weight:750}
+.ch small{color:#94a3b8;font-weight:400;font-size:12px}
+#chatBox{height:320px;overflow-y:auto;padding:16px;background:#080f20;border:1px solid #263e60;border-radius:18px;overflow-wrap:anywhere}
+body.voice #chatBox{height:170px}
+.chat-placeholder{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;color:#64748b;text-align:center}
+.chat-placeholder strong{color:#cbd5e1}
+.chat-emoji{font-size:38px}
+.ma{display:flex;gap:10px;margin-top:12px}
+#msgInput{flex:1;min-width:0}
+#sendBtn{height:54px;padding:0 20px;color:#fff;background:linear-gradient(135deg,#0891b2,#2563eb);border:none;border-radius:13px;font-weight:800}
+#remoteAudio{display:none}
+.sw{margin-top:16px;text-align:center;font-size:13px;color:#71819c}
+.sw a{color:#94a3b8}
+@media(max-width:560px){.card{padding:20px 14px}#chatBox{height:280px}.btn{flex:1 1 40%}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a id="back" href="setup.html">← Back</a><a class="brand" href="/">Talk To Smile</a></div>
+<main class="card">
+<div class="head">
+<span class="ico" id="ico" aria-hidden="true">💬</span>
+<h1 id="ttl">Text Chat</h1>
+<div class="chips"><span class="chip" id="countryChip">🌍 Anywhere</span><span class="chip">1-to-1</span></div>
+</div>
+
+<div class="row">
+<div class="pill"><span class="dot"></span><span>LIVE<span id="onlineWrap" hidden> · <span id="onlineCount">–</span> <span id="onlineLabel">Users Online</span></span></span></div>
+<div id="status" role="status" aria-live="polite">Status: Connecting...</div>
+</div>
+<p class="pc" id="partnerCountry"></p>
+
+<label class="f" for="usernameInput">Your Chat Nickname</label>
+<input type="text" id="usernameInput" placeholder="Enter your username" maxlength="20" autocomplete="off">
+
+<div class="bg">
+<button class="btn primary" id="startBtn" type="button">🚀 Start Chat</button>
+<button class="btn next" id="nextBtn" type="button">⏭ Next Stranger</button>
+<button class="btn danger" id="disconnectBtn" type="button">✕ Disconnect</button>
+</div>
+
+<div class="bg" id="voiceGroup" hidden>
+<button class="btn vb" id="voiceBtn" type="button">🎙 Start Voice</button>
+<button class="btn vb" id="muteBtn" type="button">🔊 Mute</button>
+<button class="btn vb" id="endVoiceBtn" type="button">📞 End Voice</button>
+</div>
+<audio id="remoteAudio" autoplay playsinline></audio>
+
+<div class="ch"><span id="chLabel">💬 Live Messages</span><small>Be kind and stay safe</small></div>
+<div id="chatBox" role="log" aria-live="polite" aria-label="Chat messages">
+<div class="chat-placeholder"><div class="chat-emoji" aria-hidden="true">💬</div><strong>Your conversation starts here</strong><span>Enter a nickname and press Start Chat.</span></div>
+</div>
+
+<div class="ma" id="msgArea">
+<input type="text" id="msgInput" placeholder="Write a message..." maxlength="500" autocomplete="off" aria-label="Type your message">
+<button id="sendBtn" type="button">Send ➤</button>
+</div>
+
+<p class="sw" id="sw"></p>
+</main>
+<p class="sw">18+ only. Never share personal information. <a href="terms.html">Terms</a> | <a href="privacy.html">Privacy</a> | <a href="contact.html">Contact</a></p>
+</div>
+
+<script>
+(function(){
+var q=new URLSearchParams(location.search);
+var mode=q.get('mode')==='voice'?'voice':'text';
+var c=(q.get('country')||'ANY').toUpperCase();
+if(!/^[A-Z]{2,3}$/.test(c))c='ANY';
+window.TTS_PREFS={mode:mode,type:'1to1',country:c};
+var N={ANY:'🌍 Anywhere',IN:'🇮🇳 India',US:'🇺🇸 United States',GB:'🇬🇧 United Kingdom',PK:'🇵🇰 Pakistan',BD:'🇧🇩 Bangladesh',NP:'🇳🇵 Nepal',LK:'🇱🇰 Sri Lanka',AE:'🇦🇪 UAE',SA:'🇸🇦 Saudi Arabia',CA:'🇨🇦 Canada',AU:'🇦🇺 Australia',DE:'🇩🇪 Germany',FR:'🇫🇷 France',TR:'🇹🇷 Turkey',EG:'🇪🇬 Egypt',NG:'🇳🇬 Nigeria',ZA:'🇿🇦 South Africa',BR:'🇧🇷 Brazil',PH:'🇵🇭 Philippines',ID:'🇮🇩 Indonesia',MY:'🇲🇾 Malaysia',SG:'🇸🇬 Singapore'};
+var $=function(i){return document.getElementById(i)};
+document.body.className=mode;
+$('countryChip').textContent=N[c]||'🌍 Anywhere';
+$('back').href='setup.html?mode='+mode;
+if(mode==='voice'){
+$('ico').textContent='🎙️';$('ttl').textContent='Voice Chat';document.title='Voice Chat | Talk To Smile';
+$('voiceGroup').hidden=false;$('msgArea').hidden=true;
+$('chLabel').textContent='🎙 Call Status';
+$('startBtn').textContent='🚀 Find Someone';
+$('sw').innerHTML='Prefer typing? <a href="setup.html?mode=text">Switch to Text Chat</a>';
+}else{
+document.title='Text Chat | Talk To Smile';
+$('sw').innerHTML='Want to talk instead? <a href="setup.html?mode=voice">Switch to Voice Chat</a>';
+}
+})();
+</script>
+<script type="module" src="script.js?v=9"></script>
+</body>
+</html>
