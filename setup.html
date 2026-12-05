@@ -57,7 +57,7 @@ select:focus{border-color:var(--a)}
 <label class="opt off"><input type="radio" name="type" value="group" disabled><b>Group Chat</b><small>Many people in one room</small><span class="badge">Coming Soon</span></label>
 </div>
 
-<h2>Country</h2>
+<h2>Talk to people from</h2>
 <select id="country" aria-label="Choose a country">
 <option value="ANY">🌍 Anywhere (fastest match)</option>
 <option value="IN">🇮🇳 India</option><option value="US">🇺🇸 United States</option><option value="GB">🇬🇧 United Kingdom</option>
@@ -67,6 +67,9 @@ select:focus{border-color:var(--a)}
 <option value="NG">🇳🇬 Nigeria</option><option value="ZA">🇿🇦 South Africa</option><option value="BR">🇧🇷 Brazil</option><option value="PH">🇵🇭 Philippines</option>
 <option value="ID">🇮🇩 Indonesia</option><option value="MY">🇲🇾 Malaysia</option><option value="SG">🇸🇬 Singapore</option>
 </select>
+
+<h2>Your country</h2>
+<select id="me" aria-label="Your country"></select>
 
 <button class="go" id="go" type="button">START CHAT →</button>
 <p class="note" id="note">By continuing you confirm you are 18+ and agree to our <a href="terms.html">Terms</a>. Never share personal information.</p>
@@ -87,14 +90,17 @@ document.title=m.t+' Settings | Talk To Smile';
 document.getElementById('ico').textContent=m.i;
 document.getElementById('ttl').textContent=m.t;
 document.getElementById('sub').textContent=m.s;
+var meSel=document.getElementById('me');
+meSel.innerHTML=document.getElementById('country').innerHTML;
+meSel.options[0].textContent='🌍 Prefer not to say';
 var go=document.getElementById('go');
 go.textContent=m.b;
 if(mode==='video')go.disabled=true;
 go.addEventListener('click',function(){
 var type=document.querySelector('input[name=type]:checked').value;
 var c=document.getElementById('country').value;
-try{sessionStorage.setItem('tts_prefs',JSON.stringify({mode:mode,type:type,country:c}))}catch(e){}
-location.href='chat.html?mode='+mode+'&type='+type+'&country='+c;
+try{sessionStorage.setItem('tts_prefs',JSON.stringify({mode:mode,type:type,country:c,me:meSel.value}))}catch(e){}
+location.href='chat.html?mode='+mode+'&type='+type+'&country='+c+'&me='+meSel.value;
 });
 })();
 </script>
