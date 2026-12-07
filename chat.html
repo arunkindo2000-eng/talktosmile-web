@@ -45,7 +45,7 @@ body.voice #voiceBtn{flex:1 1 100%;min-height:64px;font-size:17px;color:#fff;bac
 .ch{display:flex;justify-content:space-between;margin:20px 0 10px;color:#e2e8f0;font-size:15px;font-weight:750}
 .ch small{color:#94a3b8;font-weight:400;font-size:12px}
 #chatBox{height:320px;overflow-y:auto;padding:16px;background:#080f20;border:1px solid #263e60;border-radius:18px;overflow-wrap:anywhere}
-body.voice #chatBox{height:170px}
+body.voice #chatBox{height:230px}
 .chat-placeholder{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;color:#64748b;text-align:center}
 .chat-placeholder strong{color:#cbd5e1}
 .chat-emoji{font-size:38px}
@@ -55,6 +55,12 @@ body.voice #chatBox{height:170px}
 #remoteAudio{display:none}
 .sw{margin-top:16px;text-align:center;font-size:13px;color:#71819c}
 .sw a{color:#94a3b8}
+.sf{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:12px}
+.sfb{min-height:44px;padding:0 16px;color:#fecaca;background:#2a1215;border:1px solid #6b2229;font-size:13px}
+dialog{margin:auto;padding:22px;width:calc(100% - 32px);max-width:380px;color:#f8fafc;background:#101d35;border:1px solid #344966;border-radius:18px}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog select{width:100%;height:50px;padding:0 12px;color:#fff;background:#080f20;border:1px solid #344966;border-radius:12px;font-size:15px}
+.dr{display:flex;gap:10px;margin-top:16px}
 @media(max-width:560px){.card{padding:20px 14px}#chatBox{height:280px}.btn{flex:1 1 40%}}
 @media(prefers-reduced-motion:reduce){.dot{animation:none}}
 </style>
@@ -96,12 +102,33 @@ body.voice #chatBox{height:170px}
 <div class="chat-placeholder"><div class="chat-emoji" aria-hidden="true">💬</div><strong>Your conversation starts here</strong><span>Enter a nickname and press Start Chat.</span></div>
 </div>
 
+<div class="sf">
+<button class="btn sfb" id="reportBtn" type="button">🚩 Report</button>
+<button class="btn sfb" id="blockBtn" type="button">🚫 Block &amp; Next</button>
+</div>
+
 <div class="ma" id="msgArea">
 <input type="text" id="msgInput" placeholder="Write a message..." maxlength="500" autocomplete="off" aria-label="Type your message">
 <button id="sendBtn" type="button">Send ➤</button>
 </div>
 
 <p class="sw" id="sw"></p>
+
+<dialog id="reportDlg">
+<h2 style="font-size:18px;margin-bottom:6px">Report this user</h2>
+<p style="color:#a8b6ce;font-size:13px;line-height:1.6;margin-bottom:14px">Tell us what went wrong. We do not store your chat messages.</p>
+<select id="reportReason" aria-label="Reason for report">
+<option value="abuse">Abusive or hateful language</option>
+<option value="sexual">Sexual or inappropriate content</option>
+<option value="spam">Spam or scam</option>
+<option value="underage">Seems under 18</option>
+<option value="other">Something else</option>
+</select>
+<div class="dr">
+<button class="btn primary" id="reportSend" type="button" style="flex:1">Send report</button>
+<button class="btn vb" id="reportCancel" type="button" style="flex:1">Cancel</button>
+</div>
+</dialog>
 </main>
 <p class="sw">18+ only. Never share personal information. <a href="terms.html">Terms</a> | <a href="privacy.html">Privacy</a> | <a href="contact.html">Contact</a></p>
 </div>
@@ -122,8 +149,8 @@ $('countryChip').textContent=(c==='ANY'?'':'Talk to: ')+(N[c]||'🌍 Anywhere');
 $('back').href='setup.html?mode='+mode;
 if(mode==='voice'){
 $('ico').textContent='🎙️';$('ttl').textContent='Voice Chat';document.title='Voice Chat | Talk To Smile';
-$('voiceGroup').hidden=false;$('msgArea').hidden=true;
-$('chLabel').textContent='🎙 Call Status';
+$('voiceGroup').hidden=false;
+$('chLabel').textContent='🎙 Call + Messages';
 $('startBtn').textContent='🚀 Find Someone';
 $('sw').innerHTML='Prefer typing? <a href="setup.html?mode=text">Switch to Text Chat</a>';
 }else{
@@ -132,6 +159,6 @@ $('sw').innerHTML='Want to talk instead? <a href="setup.html?mode=voice">Switch 
 }
 })();
 </script>
-<script type="module" src="script.js?v=9"></script>
+<script type="module" src="script.js?v=10"></script>
 </body>
 </html>
