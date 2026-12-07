@@ -79,7 +79,7 @@ select:focus{border-color:var(--a)}
 (function(){
 var M={
 text:{i:'💬',t:'Text Chat',s:'Chat with strangers through instant messages.',b:'START TEXT CHAT →'},
-voice:{i:'🎙️',t:'Voice Chat',s:'Talk with strangers using your voice. You will be asked to allow your microphone.',b:'START VOICE CHAT →'},
+voice:{i:'🎙️',t:'Voice Chat',s:'Talk with strangers using your voice. You can also send text messages during the call.',b:'START VOICE CHAT →'},
 video:{i:'🎥',t:'Video Chat',s:'Face-to-face chat is coming soon.',b:'COMING SOON'}
 };
 var mode=new URLSearchParams(location.search).get('mode');
@@ -93,12 +93,15 @@ document.getElementById('sub').textContent=m.s;
 var meSel=document.getElementById('me');
 meSel.innerHTML=document.getElementById('country').innerHTML;
 meSel.options[0].textContent='🌍 Prefer not to say';
+var grp=document.querySelector('input[value=group]');
+if(mode==='text'&&grp){var gl=grp.closest('label');grp.disabled=false;gl.classList.remove('off');var gb=gl.querySelector('.badge');if(gb)gb.remove();}
 var go=document.getElementById('go');
 go.textContent=m.b;
 if(mode==='video')go.disabled=true;
 go.addEventListener('click',function(){
 var type=document.querySelector('input[name=type]:checked').value;
 var c=document.getElementById('country').value;
+if(type==='group'){location.href='group.html?country='+c+'&me='+meSel.value;return;}
 try{sessionStorage.setItem('tts_prefs',JSON.stringify({mode:mode,type:type,country:c,me:meSel.value}))}catch(e){}
 location.href='chat.html?mode='+mode+'&type='+type+'&country='+c+'&me='+meSel.value;
 });
