@@ -95,6 +95,12 @@ const reportReason = $("reportReason");
 const reportSend = $("reportSend");
 const reportCancel = $("reportCancel");
 
+// Friends
+const friendBtn = $("friendBtn");
+const noticeEl = $("notice");
+const friendsList = $("friendsList");
+const friendsSummary = $("friendsSummary");
+
 // A random id kept in this browser so blocks and bans survive a reconnect.
 function getClientId() {
   try {
@@ -141,6 +147,8 @@ let pc = null;
 let localStream = null;
 let pendingCandidates = [];
 let muted = false;
+let partner = null;        // { id, name, country } of the current stranger
+let onlineFriends = [];    // public IDs of friends who are online now
 
 // ======================================
 // SOCKET
@@ -235,16 +243,164 @@ function updateButtons() {
 
   if (reportBtn) reportBtn.disabled = state !== "chatting";
   if (blockBtn) blockBtn.disabled = state !== "chatting";
+
+  if (friendBtn) {
+    const already = Boolean(partner && partner.id && isFriend(partner.id));
+    friendBtn.disabled = state !== "chatting" || !partner || !partner.id || already;
+    friendBtn.textContent = already ? "⭐ Friends ✓" : "⭐ Add Friend";
+  }
 }
 
 function setState(next) {
   state = next;
+
+  if (next !== "chatting") {
+    partner = null;
+    clearNotice("request");
+  }
+
   updateButtons();
 }
 
 // ======================================
 // VOICE (WebRTC)
 // ======================================
+
+// ======================================
+// FRIENDS (list is saved in this browser only)
+// ======================================
+
+function loadFriends() {
+  try {
+    const list = JSON.parse(localStorage.getItem("tts_friends") || "[]");
+    return Array.isArray(list) ? list.filter((f) => f && typeof f.id === "string") : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveFriends(list) {
+  try {
+    localStorage.setItem("tts_friends", JSON.stringify(list.slice(-100)));
+  } catch (error) {
+    /* storage can be blocked */
+  }
+}
+
+function isFriend(id) {
+  return loadFriends().some((f) => f.id === id);
+}
+
+function addFriend(friend) {
+  if (!friend || !friend.id || friend.id === myId) return;
+
+  const list = loadFriends().filter((f) => f.id !== friend.id);
+
+  list.push({
+    id: friend.id,
+    name: String(friend.username || friend.name || "Friend").slice(0, 20),
+    country: friend.country || "",
+    t: Date.now()
+  });
+
+  saveFriends(list);
+  renderFriends();
+  updateButtons();
+}
+
+function removeFriend(id) {
+  saveFriends(loadFriends().filter((f) => f.id !== id));
+  renderFriends();
+  updateButtons();
+}
+
+function requestFriendStatus() {
+  const ids = loadFriends().map((f) => f.id);
+  if (socket.connected && ids.length) socket.emit("friends-status", { ids });
+}
+
+function renderFriends() {
+  if (!friendsList) return;
+
+  const list = loadFriends();
+  friendsSummary.textContent = `⭐ My Friends (${list.length})`;
+  friendsList.textContent = "";
+
+  if (!list.length) {
+    const p = document.createElement("p");
+    p.className = "fn";
+    p.textContent = "No friends yet. Tap ⭐ Add Friend during a chat.";
+    friendsList.appendChild(p);
+    return;
+  }
+
+  for (const f of list) {
+    const online = onlineFriends.includes(f.id);
+
+    const row = document.createElement("div");
+    row.className = "fr";
+
+    const dot = document.createElement("span");
+    dot.className = "fdot" + (online ? " on" : "");
+    dot.title = online ? "Online" : "Offline";
+
+    const info = document.createElement("span");
+    info.className = "fi";
+    info.textContent = `${f.name} · SMILE-${f.id}${f.country ? " · " + f.country : ""}`;
+
+    const invite = document.createElement("button");
+    invite.type = "button";
+    invite.className = "fb2";
+    invite.textContent = "💬 Invite";
+    invite.disabled = !online || !socket.connected;
+    invite.addEventListener("click", () => {
+      socket.emit("invite-friend", { id: f.id });
+      setStatus("Invite sent to " + f.name + "...");
+    });
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "fb2 rm";
+    remove.textContent = "✕";
+    remove.setAttribute("aria-label", "Remove friend");
+    remove.addEventListener("click", () => removeFriend(f.id));
+
+    row.append(dot, info, invite, remove);
+    friendsList.appendChild(row);
+  }
+}
+
+// kind: "request" (cleared when the chat ends) or "invite" (stays until answered)
+function showNotice(kind, text, buttons) {
+  if (!noticeEl) return;
+
+  noticeEl.textContent = "";
+  noticeEl.dataset.kind = kind;
+  noticeEl.hidden = false;
+
+  const msg = document.createElement("span");
+  msg.textContent = text;
+  noticeEl.appendChild(msg);
+
+  for (const b of buttons) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = b.label;
+    btn.addEventListener("click", () => {
+      clearNotice();
+      b.run();
+    });
+    noticeEl.appendChild(btn);
+  }
+}
+
+function clearNotice(kind) {
+  if (!noticeEl) return;
+  if (kind && noticeEl.dataset.kind !== kind) return;
+
+  noticeEl.hidden = true;
+  noticeEl.textContent = "";
+}
 
 function closeVoice() {
   if (pc) {
@@ -470,6 +626,7 @@ socket.on("connect", () => {
   setOnline(null);
   setStatus("Connected ✅");
   socket.emit("hello", { cid: clientId });
+  requestFriendStatus();
   updateButtons();
 });
 
@@ -515,6 +672,8 @@ socket.on("matched", (data) => {
   partnerName = data.username || "Stranger";
 
   resetChatBox(`You are now connected with ${partnerName}. Say hi! 👋`);
+  partner = { id: data.pid || "", name: partnerName, country: data.country || "" };
+  clearNotice();
   setPartnerCountry(data.country, data.pid);
   setState("chatting");
   setStatus(`Chatting with ${partnerName}`);
@@ -539,6 +698,50 @@ socket.on("partner-disconnected", () => {
 
 socket.on("chat-stopped", () => {
   setState("idle");
+});
+
+socket.on("friend-request", (data) => {
+  if (state !== "chatting" || !data || !data.id) return;
+
+  showNotice("request", `⭐ ${data.username || "Stranger"} (SMILE-${data.id}) wants to be your friend`, [
+    { label: "Accept", run: () => socket.emit("friend-accept") },
+    { label: "Ignore", run: () => {} }
+  ]);
+});
+
+socket.on("friend-request-sent", () => {
+  addMessage("system", "", "⭐ Friend request sent. If they accept, you will see them in My Friends.");
+});
+
+socket.on("friend-accepted", (data) => {
+  if (!data || !data.id) return;
+
+  addFriend(data);
+  addMessage("system", "", `⭐ ${data.username || "Stranger"} is now your friend!`);
+  requestFriendStatus();
+});
+
+socket.on("friends-online", (data) => {
+  onlineFriends = data && Array.isArray(data.online) ? data.online : [];
+  renderFriends();
+});
+
+socket.on("friend-invite", (data) => {
+  // Only friends can invite you; invites from anyone else are ignored.
+  if (!data || !data.id || !isFriend(data.id)) return;
+
+  showNotice("invite", `💬 ${data.username || "Your friend"} (SMILE-${data.id}) invites you to chat`, [
+    { label: "Accept", run: () => socket.emit("invite-accept", { id: data.id }) },
+    { label: "Ignore", run: () => {} },
+    { label: "Block", run: () => { socket.emit("invite-block", { id: data.id }); removeFriend(data.id); } }
+  ]);
+
+  setTimeout(() => clearNotice("invite"), 60000);
+});
+
+socket.on("invite-result", (data) => {
+  if (data && data.ok) setStatus("Invite sent, waiting for your friend...");
+  else setStatus(data && data.reason === "expired" ? "That invite expired" : "Your friend is not online right now");
 });
 
 socket.on("report-ack", () => {
@@ -641,6 +844,15 @@ if (myIdEl) {
   });
 }
 
+if (friendBtn) {
+  friendBtn.addEventListener("click", () => {
+    if (state !== "chatting" || !partner) return;
+
+    socket.emit("friend-request");
+    friendBtn.disabled = true;
+  });
+}
+
 if (reportBtn) reportBtn.addEventListener("click", openReport);
 if (blockBtn) blockBtn.addEventListener("click", blockAndNext);
 if (reportSend) reportSend.addEventListener("click", sendReport);
@@ -670,5 +882,7 @@ if (SERVER_URL_MISSING) {
   setStatus("Connecting to server...");
 }
 
+renderFriends();
+setInterval(requestFriendStatus, 25000);
 updateButtons();
 initFirebase();
