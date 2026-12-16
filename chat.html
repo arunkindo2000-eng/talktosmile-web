@@ -24,6 +24,7 @@ button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;curso
 .head{text-align:center;margin-bottom:16px}
 .ico{font-size:44px;display:block}
 h1{font-size:26px;font-weight:900;letter-spacing:-1px;margin-top:4px}
+.myid{margin-top:8px;color:#fde68a;font-size:13px;font-weight:700;cursor:pointer;min-height:18px}
 .chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{padding:6px 14px;font-size:12.5px;font-weight:700;color:#e2e8f0;background:#101d35;border:1px solid #344966;border-radius:30px}
 .row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
@@ -72,6 +73,7 @@ dialog select{width:100%;height:50px;padding:0 12px;color:#fff;background:#080f2
 <div class="head">
 <span class="ico" id="ico" aria-hidden="true">💬</span>
 <h1 id="ttl">Text Chat</h1>
+<p class="myid" id="myId" title="Tap to copy"></p>
 <div class="chips"><span class="chip" id="countryChip">🌍 Anywhere</span><span class="chip">1-to-1</span></div>
 </div>
 
@@ -159,6 +161,6 @@ $('sw').innerHTML='Want to talk instead? <a href="setup.html?mode=voice">Switch 
 }
 })();
 </script>
-<script type="module" src="script.js?v=10"></script>
+<script type="module" src="script.js?v=11"></script>
 </body>
 </html>
