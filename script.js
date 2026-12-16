@@ -18,7 +18,6 @@ const ICE_SERVERS = [
 // FIREBASE (optional - chat works even if this fails)
 // ======================================
 
-// Paste your config from Firebase Console > Project settings > Your apps.
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyCv6ISry_cbpR89phb1D68wkM4V_DHQPQY",
   authDomain: "talktosmile-16bca.firebaseapp.com",
@@ -85,8 +84,50 @@ const remoteAudio = $("remoteAudio");
 const chatBox = $("chatBox");
 const msgInput = $("msgInput");
 const sendBtn = $("sendBtn");
-const prefs = window.TTS_PREFS || { mode: "text", type: "1to1", country: "ANY" };
+
+// Added: chat preferences from the setup page, partner country, report / block
+const prefs = window.TTS_PREFS || { mode: "text", type: "1to1", country: "ANY", me: "ANY" };
 const partnerCountryEl = $("partnerCountry");
+const reportBtn = $("reportBtn");
+const blockBtn = $("blockBtn");
+const reportDlg = $("reportDlg");
+const reportReason = $("reportReason");
+const reportSend = $("reportSend");
+const reportCancel = $("reportCancel");
+
+// A random id kept in this browser so blocks and bans survive a reconnect.
+function getClientId() {
+  try {
+    let id = localStorage.getItem("tts_cid");
+
+    if (!id) {
+      id =
+        (window.crypto && crypto.randomUUID && crypto.randomUUID()) ||
+        "c" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem("tts_cid", id);
+    }
+
+    return id;
+  } catch (error) {
+    return "c" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+  }
+}
+
+const clientId = getClientId();
+
+// Public ID (shown to the user and to the stranger) and number of visits from this browser.
+const myIdEl = $("myId");
+let myId = "";
+let visits = 1;
+
+try {
+  visits = (Number(localStorage.getItem("tts_visits")) || 0) + 1;
+  localStorage.setItem("tts_visits", String(visits));
+
+  if (!usernameInput.value) usernameInput.value = localStorage.getItem("tts_nick") || "";
+} catch (error) {
+  /* storage can be blocked */
+}
 
 // ======================================
 // STATE
@@ -167,6 +208,16 @@ function resetChatBox(message) {
   if (message) addMessage("system", "", message);
 }
 
+function setPartnerCountry(label, pid) {
+  if (!partnerCountryEl) return;
+
+  const parts = [];
+  if (label) parts.push(label);
+  if (pid) parts.push("ID SMILE-" + pid);
+
+  partnerCountryEl.textContent = parts.length ? "Talking to: " + parts.join(" · ") : "";
+}
+
 function updateButtons() {
   const connected = socket.connected;
   const voiceActive = !!pc;
@@ -181,6 +232,9 @@ function updateButtons() {
 
   msgInput.disabled = state !== "chatting";
   sendBtn.disabled = state !== "chatting";
+
+  if (reportBtn) reportBtn.disabled = state !== "chatting";
+  if (blockBtn) blockBtn.disabled = state !== "chatting";
 }
 
 function setState(next) {
@@ -318,9 +372,21 @@ function startChat() {
     return;
   }
 
+  try { localStorage.setItem("tts_nick", username); } catch (error) { /* ignore */ }
+
   resetChatBox("Looking for someone to talk to...");
-  socket.emit("start-chat", { username, mode: prefs.mode, type: prefs.type, country: prefs.country });
-  track("chat_start");
+  setPartnerCountry("");
+
+  socket.emit("start-chat", {
+    username,
+    mode: prefs.mode,
+    type: prefs.type,
+    country: prefs.country,
+    me: prefs.me,
+    cid: clientId
+  });
+
+  track("chat_start", { mode: prefs.mode });
   setState("waiting");
   setStatus("Searching for a stranger...");
 }
@@ -330,6 +396,7 @@ function nextStranger() {
   roomId = null;
 
   resetChatBox("Looking for someone new...");
+  setPartnerCountry("");
   socket.emit("next-stranger");
   setState("waiting");
   setStatus("Searching for a stranger...");
@@ -340,6 +407,7 @@ function disconnectChat() {
   roomId = null;
 
   socket.emit("stop-chat");
+  setPartnerCountry("");
   setState("idle");
   setStatus("Disconnected");
   addMessage("system", "", "You disconnected.");
@@ -357,6 +425,43 @@ function sendMessage() {
   msgInput.focus();
 }
 
+// ---- Report and block ----
+
+function openReport() {
+  if (state !== "chatting" || !reportDlg) return;
+
+  if (typeof reportDlg.showModal === "function") {
+    reportDlg.showModal();
+  }
+}
+
+function closeReport() {
+  if (reportDlg && reportDlg.open) reportDlg.close();
+}
+
+function sendReport() {
+  if (state !== "chatting") {
+    closeReport();
+    return;
+  }
+
+  socket.emit("report-user", { reason: reportReason ? reportReason.value : "other" });
+  closeReport();
+}
+
+function blockAndNext() {
+  if (state !== "chatting") return;
+
+  closeVoice();
+  roomId = null;
+
+  resetChatBox("🚫 User blocked. Looking for someone new...");
+  setPartnerCountry("");
+  socket.emit("block-user");
+  setState("waiting");
+  setStatus("Searching for a stranger...");
+}
+
 // ======================================
 // SOCKET EVENTS
 // ======================================
@@ -364,7 +469,20 @@ function sendMessage() {
 socket.on("connect", () => {
   setOnline(null);
   setStatus("Connected ✅");
+  socket.emit("hello", { cid: clientId });
   updateButtons();
+});
+
+socket.on("your-id", (data) => {
+  if (!data || !data.id) return;
+
+  myId = String(data.id);
+
+  if (myIdEl) {
+    myIdEl.textContent = "🆔 Your ID: SMILE-" + myId + (visits > 1 ? " · Visit #" + visits : "");
+  }
+
+  if (!usernameInput.value) usernameInput.value = "Smile" + myId.slice(0, 4);
 });
 
 socket.on("connect_error", (error) => {
@@ -378,6 +496,7 @@ socket.on("disconnect", () => {
   setOnline(null);
   closeVoice();
   roomId = null;
+  setPartnerCountry("");
   setState("idle");
   setStatus("Connection lost, reconnecting...");
 });
@@ -394,9 +513,9 @@ socket.on("waiting", () => {
 socket.on("matched", (data) => {
   roomId = data.roomId;
   partnerName = data.username || "Stranger";
-  if (partnerCountryEl) partnerCountryEl.textContent = data.country ? "Talking to: " + data.country : "";
 
   resetChatBox(`You are now connected with ${partnerName}. Say hi! 👋`);
+  setPartnerCountry(data.country, data.pid);
   setState("chatting");
   setStatus(`Chatting with ${partnerName}`);
   track("chat_matched");
@@ -409,8 +528,10 @@ socket.on("message", (data) => {
 
 socket.on("partner-disconnected", () => {
   closeVoice();
+  closeReport();
   roomId = null;
 
+  setPartnerCountry("");
   setState("idle");
   setStatus("Stranger left the chat");
   addMessage("system", "", "Stranger disconnected. Press Start Chat to find someone new.");
@@ -418,6 +539,27 @@ socket.on("partner-disconnected", () => {
 
 socket.on("chat-stopped", () => {
   setState("idle");
+});
+
+socket.on("report-ack", () => {
+  addMessage("system", "", "✅ Thanks, your report was sent. You can press Block & Next.");
+});
+
+socket.on("banned", (data) => {
+  closeVoice();
+  closeReport();
+  roomId = null;
+
+  const minutes = data && data.minutes ? data.minutes : 60;
+
+  setPartnerCountry("");
+  setState("idle");
+  setStatus("Temporarily blocked");
+  addMessage(
+    "system",
+    "",
+    `You were reported by several users and are blocked for about ${minutes} minutes. Please follow the rules.`
+  );
 });
 
 socket.on("voice-end", () => {
@@ -488,6 +630,21 @@ voiceBtn.addEventListener("click", startVoice);
 muteBtn.addEventListener("click", toggleMute);
 endVoiceBtn.addEventListener("click", endVoice);
 sendBtn.addEventListener("click", sendMessage);
+
+if (myIdEl) {
+  myIdEl.addEventListener("click", () => {
+    if (!myId || !navigator.clipboard) return;
+
+    navigator.clipboard.writeText("SMILE-" + myId)
+      .then(() => setStatus("ID copied ✅"))
+      .catch(() => {});
+  });
+}
+
+if (reportBtn) reportBtn.addEventListener("click", openReport);
+if (blockBtn) blockBtn.addEventListener("click", blockAndNext);
+if (reportSend) reportSend.addEventListener("click", sendReport);
+if (reportCancel) reportCancel.addEventListener("click", closeReport);
 
 msgInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
