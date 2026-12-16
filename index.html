@@ -29,6 +29,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
 body{min-height:100vh;min-height:100dvh;padding:18px;color:#f8fafc;background:radial-gradient(ellipse at 50% -10%,#173b70 0%,transparent 45%),#080d1b;font-family:Inter,Arial,Helvetica,sans-serif}
 .wrap{max-width:900px;margin:auto}
 header{display:flex;justify-content:space-between;align-items:center;padding:12px 5px 22px;border-bottom:1px solid #25334e}
@@ -81,7 +82,7 @@ footer a{color:#94a3b8}
 
 <main>
 <section class="hero">
-<div class="live"><span class="dot"></span>People are online now</div>
+<div class="live"><span class="dot"></span><span id="liveText">Free random chat</span></div>
 <h1>Your World. Your People. <span>Just Start Talking.</span></h1>
 <p>Meet strangers, make new friends and enjoy free random text and voice chat. No registration required.</p>
 </section>
@@ -159,6 +160,9 @@ Contact: <a href="mailto:talktosmile@gmail.com">talktosmile@gmail.com</a><br>
 
   function show(d){
     if (!d || typeof d.total !== "number") return;
+
+    var lt = document.getElementById("liveText");
+    if (lt) lt.textContent = d.online > 0 ? fmt(d.online) + " online now" : "Be the first to start a chat";
 
     if (d.total >= MIN_TOTAL_TO_SHOW) {
       set("stOnline", d.online); set("stToday", d.today); set("stTotal", d.total); set("stBack", d.returning);
