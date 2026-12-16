@@ -56,7 +56,7 @@ dialog select{width:100%;height:50px;padding:0 12px;color:#fff;background:#080f2
 <div class="head">
 <span class="ico" aria-hidden="true">👥</span>
 <h1>Group Chat</h1>
-<div class="chips"><span class="chip" id="roomChip">🌍 Global Lounge</span><span class="chip" id="countChip" hidden></span></div>
+<div class="chips"><span class="chip" id="roomChip">🌍 Global Lounge</span><span class="chip" id="idChip" hidden></span><span class="chip" id="countChip" hidden></span></div>
 </div>
 <div id="status" role="status" aria-live="polite">Status: Connecting...</div>
 
@@ -126,6 +126,7 @@ let joined = false;
 let myUid = null;
 let myName = "";
 let reportUid = null;
+let joinTimer = null;
 
 const box = $("gBox");
 
@@ -156,7 +157,10 @@ function render(m) {
   const time = document.createElement("small");
   time.textContent = new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
-  head.append(name, time);
+  const tag = document.createElement("small");
+  tag.textContent = "#" + String(m.uid).toUpperCase();
+
+  head.append(name, tag, time);
 
   if (!mine) {
     const rep = document.createElement("button");
@@ -198,6 +202,15 @@ function join(rejoin) {
   joined = true;
   setStatus("Joining room...");
   socket.emit("join-group", { username: name, country, me, cid });
+
+  // If the server never answers (for example it has not been updated yet), do not wait forever.
+  clearTimeout(joinTimer);
+  joinTimer = setTimeout(() => {
+    if ($("chatWrap").hidden) {
+      joined = false;
+      setStatus("Could not join the room. The server may be updating. Please try again in a minute.");
+    }
+  }, 10000);
 }
 
 function send() {
@@ -210,13 +223,22 @@ function send() {
 
 socket.on("connect", () => {
   setStatus("Connected ✅");
+  socket.emit("hello", { cid });
   if (joined) join(true);
+});
+
+socket.on("your-id", (d) => {
+  if (!d || !d.id) return;
+  $("idChip").textContent = "🆔 SMILE-" + d.id;
+  $("idChip").hidden = false;
+  if (!$("nick").value) $("nick").value = "Smile" + String(d.id).slice(0, 4);
 });
 
 socket.on("connect_error", () => setStatus("Server unreachable, retrying... (can take up to a minute)"));
 socket.on("disconnect", () => setStatus("Connection lost, reconnecting..."));
 
 socket.on("group-joined", (d) => {
+  clearTimeout(joinTimer);
   myUid = d.uid;
   $("roomChip").textContent = d.label;
   setCount(d.count);
@@ -245,6 +267,7 @@ socket.on("group-count", setCount);
 socket.on("report-ack", () => sys("✅ Thanks, your report was sent."));
 
 socket.on("banned", (d) => {
+  clearTimeout(joinTimer);
   joined = false;
   $("chatWrap").hidden = true;
   $("joinBox").hidden = true;
