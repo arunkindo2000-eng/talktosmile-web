@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3433994424819467" crossorigin="anonymous"></script>
+<title>Group Voice | Talk To Smile</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#080d1b">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;min-height:100dvh;padding:16px;color:#f8fafc;background:radial-gradient(ellipse at 50% -10%,#2a1b5e 0%,transparent 45%),#080d1b;font-family:Inter,Arial,Helvetica,sans-serif}
+[hidden]{display:none!important}
+button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+.wrap{max-width:720px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:6px 4px 14px}
+.top a{color:#94a3b8;text-decoration:none;font-size:14px;font-weight:700}
+.top .brand{color:#a78bfa;font-size:20px;font-weight:850}
+.card{padding:24px 20px;background:rgba(18,29,51,.85);border:1px solid rgba(148,163,184,.18);border-top:4px solid #a78bfa;border-radius:26px;box-shadow:0 25px 90px rgba(0,0,0,.35)}
+.head{text-align:center;margin-bottom:12px}.ico{font-size:42px;display:block}h1{font-size:25px;font-weight:900;letter-spacing:-1px}
+#status{margin:10px 0 4px;color:#93c5fd;font-size:13.5px;text-align:center}
+h2{margin:22px 0 10px;font-size:14px;color:#cbd5e1;text-transform:uppercase;letter-spacing:.5px}
+input[type=text],input[type=password],select{width:100%;height:50px;padding:0 14px;margin-bottom:10px;color:#fff;background:#080f20;border:1px solid #344966;border-radius:13px;outline:none;font-size:16px}
+input:focus,select:focus{border-color:#a78bfa}
+.row2{display:flex;gap:10px}.row2>*{flex:1;min-width:0}
+.btn{display:block;width:100%;min-height:50px;padding:0 16px;color:#fff;border:none;border-radius:13px;font-size:15px;font-weight:800;background:linear-gradient(135deg,#7c3aed,#a855f7)}
+.btn.alt{background:#1e293b;border:1px solid #344966;color:#ddd6fe}.btn.red{background:linear-gradient(135deg,#dc2626,#991b1b)}
+.btn.sm{display:inline-block;width:auto;min-height:38px;padding:0 14px;font-size:13px}
+.chk{display:flex;align-items:center;gap:8px;margin:2px 0 12px;color:#cbd5e1;font-size:14px}.chk input{width:18px;height:18px}
+.rl{display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:8px;background:#101d35;border:1px solid #263e60;border-radius:14px;font-size:14px}
+.rl b{flex:1;min-width:0;overflow-wrap:anywhere}.rl small{color:#94a3b8}
+.note{margin-top:14px;text-align:center;color:#71819c;font-size:12.5px;line-height:1.7}
+.rh{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}.rh b{font-size:18px;flex:1;min-width:0;overflow-wrap:anywhere}
+.code{padding:5px 12px;font-weight:800;letter-spacing:2px;color:#fde68a;background:#2a2410;border:1px solid #6b5514;border-radius:20px;font-size:13px}
+.m{display:flex;align-items:center;gap:8px;padding:10px 12px;margin-bottom:8px;background:#101d35;border:1px solid #263e60;border-radius:14px}
+.m.me{border-color:#6d4fc2}.m .n{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px}.m small{color:#71819c}
+.mic{font-size:17px}.badge{font-size:12px;font-weight:800;color:#fde68a}
+.m select{width:auto;height:36px;margin:0;padding:0 8px;font-size:13px;border-radius:10px}
+.ctl{display:flex;gap:10px;margin:14px 0}
+#adminBar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:12px;background:#1a1530;border:1px solid #4c3d8f;border-radius:14px}
+#adminBar p{width:100%;font-size:12.5px;color:#c4b5fd;font-weight:700}
+#log{height:170px;overflow-y:auto;padding:12px;background:#080f20;border:1px solid #263e60;border-radius:14px;font-size:14px;overflow-wrap:anywhere}
+.sys{margin:5px 0;text-align:center;color:#64748b;font-size:12.5px}.msg{margin:5px 0}.msg b{color:#a78bfa}
+.ma{display:flex;gap:8px;margin-top:10px}.ma input{margin:0}.ma .btn{width:auto;min-width:80px}
+dialog{margin:auto;padding:22px;width:calc(100% - 32px);max-width:380px;color:#f8fafc;background:#101d35;border:1px solid #344966;border-radius:18px}
+dialog::backdrop{background:rgba(0,0,0,.65)}.dr{display:flex;gap:10px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="setup.html?mode=voice">← Back</a><a class="brand" href="/">Talk To Smile</a></div>
+<main class="card">
+<div class="head"><span class="ico" aria-hidden="true">🎧</span><h1>Group Voice</h1></div>
+<div id="status" role="status" aria-live="polite">Status: Connecting...</div>
+
+<section id="lobby">
+<h2>Your nickname</h2>
+<input type="text" id="nick" maxlength="20" placeholder="Enter your username" autocomplete="off">
+
+<h2>Public rooms</h2>
+<div id="roomList"><p class="note">Loading rooms...</p></div>
+<button class="btn alt sm" id="refresh" type="button">↻ Refresh</button>
+
+<h2>Join with a code</h2>
+<div class="row2"><input type="text" id="codeIn" maxlength="6" placeholder="Room code" autocomplete="off"><input type="password" id="passIn" maxlength="40" placeholder="Password (if any)" autocomplete="off"></div>
+<button class="btn" id="joinCode" type="button">Join room →</button>
+
+<h2>Create your own room</h2>
+<input type="text" id="rName" maxlength="30" placeholder="Room name" autocomplete="off">
+<div class="row2">
+<select id="rMax" aria-label="Maximum people"><option value="3">Up to 3</option><option value="4">Up to 4</option><option value="6" selected>Up to 6</option><option value="8">Up to 8</option></select>
+<input type="password" id="rPass" maxlength="40" placeholder="Password (optional)" autocomplete="off">
+</div>
+<label class="chk"><input type="checkbox" id="rPublic" checked> Show in the public list</label>
+<button class="btn" id="create" type="button">Create room →</button>
+<p class="note">You will be the room leader and can mute, remove or ban people, lock the room and protect it with a password. 18+ only. Never share personal information. Allow microphone access when asked.</p>
+</section>
+
+<section id="room" hidden>
+<div class="rh"><b id="rTitle"></b><span class="code" id="rCode"></span><button class="btn alt sm" id="share" type="button">🔗 Copy link</button></div>
+<div id="members"></div>
+<div class="ctl"><button class="btn" id="micBtn" type="button">🎙 Mic on</button><button class="btn red" id="leaveBtn" type="button">Leave</button></div>
+
+<div id="adminBar" hidden>
+<p>👑 Leader controls</p>
+<button class="btn alt sm" id="lockBtn" type="button">🔒 Lock room</button>
+<button class="btn alt sm" id="muteAll" type="button">🔇 Mute all</button>
+<button class="btn alt sm" id="unmuteAll" type="button">🔊 Unmute all</button>
+<button class="btn alt sm" id="newMutedBtn" type="button">New people join muted: off</button>
+<button class="btn alt sm" id="renameBtn" type="button">✏️ Rename</button>
+<button class="btn red sm" id="closeBtn" type="button">Close room</button>
+</div>
+
+<div id="log" role="log" aria-live="polite"></div>
+<div class="ma"><input type="text" id="msgIn" maxlength="300" placeholder="Write a message..." autocomplete="off"><button class="btn" id="msgBtn" type="button">Send</button></div>
+<p class="note">Tap the menu next to a name to manage or report someone. <a href="terms.html" style="color:#94a3b8">Terms</a> | <a href="privacy.html" style="color:#94a3b8">Privacy</a> | <a href="contact.html" style="color:#94a3b8">Contact</a></p>
+</section>
+</main>
+</div>
+<div id="audioHost" hidden></div>
+
+<dialog id="rDlg">
+<h2 style="margin:0 0 6px;font-size:18px;text-transform:none;color:#f8fafc">Report this user</h2>
+<p style="color:#a8b6ce;font-size:13px;margin-bottom:12px">Tell us what went wrong.</p>
+<select id="rReason" aria-label="Reason"><option value="abuse">Abusive or hateful language</option><option value="sexual">Sexual or inappropriate content</option><option value="spam">Spam or scam</option><option value="underage">Seems under 18</option><option value="other">Something else</option></select>
+<div class="dr"><button class="btn red" id="rSend" type="button">Send report</button><button class="btn alt" id="rCancel" type="button">Cancel</button></div>
+</dialog>
+
+<script type="module">
+import { io } from "https://cdn.socket.io/4.7.5/socket.io.esm.min.js";
+
+const SERVER_URL = "https://talktosmile-server.onrender.com";
+
+// Add a TURN server here so voice also works on mobile data and strict networks:
+// { urls: "turn:YOUR_TURN_HOST:3478", username: "USER", credential: "PASS" }
+const ICE_SERVERS = [
+  { urls: "stun:stun.l.google.com:19302" },
+  { urls: "stun:stun1.l.google.com:19302" }
+];
+
+const $ = (id) => document.getElementById(id);
+
+function getClientId() {
+  try {
+    let id = localStorage.getItem("tts_cid");
+    if (!id) {
+      id = (window.crypto && crypto.randomUUID && crypto.randomUUID()) || "c" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem("tts_cid", id);
+    }
+    return id;
+  } catch (e) {
+    return "c" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+  }
+}
+const cid = getClientId();
+
+try { $("nick").value = localStorage.getItem("tts_nick") || ""; } catch (e) {}
+const urlCode = (new URLSearchParams(location.search).get("room") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+if (urlCode) $("codeIn").value = urlCode;
+
+const socket = io(SERVER_URL, { transports: ["websocket", "polling"], reconnectionDelayMax: 5000 });
+
+let inRoom = false;
+let mySid = "";
+let myRole = "member";
+let room = null;
+let members = [];
+let peers = new Map();       // socket id -> { pc, queue, audio }
+let localStream = null;
+let micOn = true;
+let forcedMuted = false;
+let reportSid = null;
+
+const setStatus = (t) => { $("status").textContent = "Status: " + t; };
+
+// ---------- microphone ----------
+
+async function startMic() {
+  if (localStream) return;
+
+  try {
+    localStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  } catch (error) {
+    localStream = null;
+    setStatus("Microphone blocked. You can still listen.");
+  }
+}
+
+function stopMic() {
+  if (localStream) localStream.getTracks().forEach((t) => t.stop());
+  localStream = null;
+}
+
+function applyMic() {
+  forcedMuted = Boolean(members.find((m) => m.sid === mySid && m.muted));
+
+  if (localStream) {
+    localStream.getAudioTracks().forEach((t) => { t.enabled = micOn && !forcedMuted; });
+  }
+
+  $("micBtn").textContent = forcedMuted ? "🔇 Muted by leader" : micOn ? "🎙 Mic on" : "🎙 Mic off";
+}
+
+// ---------- WebRTC (one connection per other person) ----------
+
+function createPeer(sid, initiator) {
+  const pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
+  const entry = { pc, queue: [], audio: null };
+  peers.set(sid, entry);
+
+  if (localStream) localStream.getTracks().forEach((t) => pc.addTrack(t, localStream));
+  else if (initiator) pc.addTransceiver("audio", { direction: "recvonly" });
+
+  pc.onicecandidate = (e) => {
+    if (e.candidate) socket.emit("vr-signal", { to: sid, data: { ice: e.candidate } });
+  };
+
+  pc.ontrack = (e) => {
+    if (!entry.audio) {
+      const a = document.createElement("audio");
+      a.autoplay = true;
+      a.playsInline = true;
+      $("audioHost").appendChild(a);
+      entry.audio = a;
+    }
+
+    entry.audio.srcObject = e.streams[0];
+    entry.audio.play().catch(() => {});
+    applyRemoteMutes();
+  };
+
+  pc.onconnectionstatechange = () => {
+    if (pc.connectionState === "failed") closePeer(sid);
+  };
+
+  return entry;
+}
+
+async function callPeer(sid) {
+  const entry = createPeer(sid, true);
+  const offer = await entry.pc.createOffer();
+  await entry.pc.setLocalDescription(offer);
+  socket.emit("vr-signal", { to: sid, data: { sdp: entry.pc.localDescription } });
+}
+
+async function flushQueue(entry) {
+  const queued = entry.queue;
+  entry.queue = [];
+  for (const c of queued) await entry.pc.addIceCandidate(c).catch(() => {});
+}
+
+function closePeer(sid) {
+  const entry = peers.get(sid);
+  if (!entry) return;
+
+  entry.pc.onicecandidate = null;
+  entry.pc.ontrack = null;
+  entry.pc.close();
+  if (entry.audio) { entry.audio.srcObject = null; entry.audio.remove(); }
+  peers.delete(sid);
+}
+
+function closeAllPeers() {
+  for (const sid of [...peers.keys()]) closePeer(sid);
+}
+
+// People the leader muted are also silenced on every listener's side.
+function applyRemoteMutes() {
+  for (const [sid, entry] of peers) {
+    const m = members.find((x) => x.sid === sid);
+    if (entry.audio) entry.audio.muted = Boolean(m && m.muted);
+  }
+}
+
+// ---------- screens ----------
+
+function showRoom() {
+  $("lobby").hidden = true;
+  $("room").hidden = false;
+}
+
+function showLobby() {
+  $("room").hidden = true;
+  $("lobby").hidden = false;
+  $("log").textContent = "";
+  socket.emit("vr-list");
+}
+
+function leaveLocal(message) {
+  closeAllPeers();
+  stopMic();
+  inRoom = false;
+  room = null;
+  members = [];
+  micOn = true;
+  showLobby();
+  setStatus(message || "Left the room");
+}
+
+function logLine(kind, text, name) {
+  const log = $("log");
+  const stick = log.scrollHeight - log.scrollTop - log.clientHeight < 80;
+  const row = document.createElement("div");
+
+  if (kind === "sys") {
+    row.className = "sys";
+    row.textContent = text;
+  } else {
+    row.className = "msg";
+    const b = document.createElement("b");
+    b.textContent = name + ": ";
+    const t = document.createElement("span");
+    t.textContent = text;
+    row.append(b, t);
+  }
+
+  log.appendChild(row);
+  if (stick) log.scrollTop = log.scrollHeight;
+}
+
+function actionsFor(m) {
+  const list = [];
+  if (m.sid === mySid) return list;
+
+  const admin = myRole === "admin";
+  const mod = myRole === "mod";
+
+  if (admin || (mod && m.role === "member")) {
+    list.push([m.muted ? "unmute" : "mute", m.muted ? "Unmute" : "Mute"]);
+    list.push(["kick", "Remove from room"]);
+  }
+
+  if (admin) {
+    list.push(["ban", "Ban from room"]);
+    if (m.role === "member") list.push(["mod", "Make moderator"]);
+    if (m.role === "mod") list.push(["unmod", "Remove moderator"]);
+    list.push(["transfer", "Make leader"]);
+  }
+
+  list.push(["report", "Report"]);
+  return list;
+}
+
+function renderRoom() {
+  if (!room) return;
+
+  $("rTitle").textContent = room.name + (room.locked ? " 🔒" : room.protected ? " 🔑" : "");
+  $("rCode").textContent = room.id;
+
+  const box = $("members");
+  box.textContent = "";
+
+  for (const m of members) {
+    const row = document.createElement("div");
+    row.className = "m" + (m.sid === mySid ? " me" : "");
+
+    const mic = document.createElement("span");
+    mic.className = "mic";
+    mic.textContent = m.muted ? "🔇" : m.mic ? "🎙" : "🤐";
+    mic.title = m.muted ? "Muted by the leader" : m.mic ? "Mic on" : "Mic off";
+
+    const name = document.createElement("span");
+    name.className = "n";
+    name.textContent = (m.sid === mySid ? "You" : m.name) + " ";
+    const id = document.createElement("small");
+    id.textContent = "#" + m.uid;
+    name.appendChild(id);
+
+    row.append(mic, name);
+
+    if (m.role !== "member") {
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = m.role === "admin" ? "👑 Leader" : "🛡 Mod";
+      row.appendChild(badge);
+    }
+
+    const actions = actionsFor(m);
+
+    if (actions.length) {
+      const sel = document.createElement("select");
+      sel.setAttribute("aria-label", "Actions for " + m.name);
+      sel.add(new Option("⋮", ""));
+      actions.forEach(([v, label]) => sel.add(new Option(label, v)));
+
+      sel.addEventListener("change", () => {
+        const action = sel.value;
+        sel.value = "";
+        if (action) doAction(action, m);
+      });
+
+      row.appendChild(sel);
+    }
+
+    box.appendChild(row);
+  }
+
+  const admin = myRole === "admin";
+  $("adminBar").hidden = !admin;
+  $("lockBtn").textContent = room.locked ? "🔓 Unlock room" : "🔒 Lock room";
+  $("newMutedBtn").textContent = "New people join muted: " + (room.newMuted ? "on" : "off");
+
+  applyMic();
+  applyRemoteMutes();
+}
+
+function doAction(action, m) {
+  if (action === "report") {
+    reportSid = m.sid;
+    $("rDlg").showModal();
+    return;
+  }
+
+  const sure = { kick: `Remove ${m.name} from the room?`, ban: `Ban ${m.name}? They cannot join this room again.`, transfer: `Make ${m.name} the room leader? You will become a normal member.` };
+  if (sure[action] && !confirm(sure[action])) return;
+
+  socket.emit("vr-admin", { action, target: m.sid });
+}
+
+// ---------- socket events ----------
+
+socket.on("connect", () => {
+  setStatus("Connected ✅");
+  if (!inRoom) socket.emit("vr-list");
+});
+
+socket.on("connect_error", () => setStatus("Server unreachable, retrying... (can take up to a minute)"));
+
+socket.on("disconnect", () => {
+  setStatus("Connection lost");
+  if (inRoom) leaveLocal("Connection lost. Please join the room again.");
+});
+
+socket.on("vr-rooms", (list) => {
+  const box = $("roomList");
+  box.textContent = "";
+
+  if (!list.length) {
+    const p = document.createElement("p");
+    p.className = "note";
+    p.textContent = "No public rooms right now. Create one below!";
+    box.appendChild(p);
+    return;
+  }
+
+  for (const r of list) {
+    const row = document.createElement("div");
+    row.className = "rl";
+
+    const b = document.createElement("b");
+    b.textContent = r.name + (r.protected ? " 🔑" : "") + (r.locked ? " 🔒" : "");
+    const s = document.createElement("small");
+    s.textContent = `${r.count}/${r.max}`;
+
+    const j = document.createElement("button");
+    j.type = "button";
+    j.className = "btn sm";
+    j.textContent = "Join";
+    j.disabled = r.locked || r.count >= r.max;
+    j.addEventListener("click", () => joinRoom(r.id, r.protected ? prompt("This room needs a password:") || "" : ""));
+
+    row.append(b, s, j);
+    box.appendChild(row);
+  }
+});
+
+socket.on("vr-joined", async (d) => {
+  inRoom = true;
+  mySid = d.you.sid;
+  myRole = d.you.role;
+  room = d.room;
+  members = d.members;
+
+  showRoom();
+  renderRoom();
+  setStatus("In the room ✅");
+
+  if (new URLSearchParams(location.search).get("room") !== room.id) {
+    history.replaceState(null, "", "?room=" + room.id);
+  }
+
+  // The newcomer calls everybody who is already here.
+  for (const m of members) {
+    if (m.sid !== mySid) await callPeer(m.sid).catch(() => {});
+  }
+});
+
+socket.on("vr-members", (d) => {
+  room = d.room;
+  members = d.members;
+
+  const me = members.find((m) => m.sid === mySid);
+  if (me) myRole = me.role;
+
+  for (const sid of [...peers.keys()]) {
+    if (!members.some((m) => m.sid === sid)) closePeer(sid);
+  }
+
+  renderRoom();
+});
+
+socket.on("vr-signal", async ({ from, data }) => {
+  if (!inRoom || !data) return;
+
+  try {
+    let entry = peers.get(from);
+
+    if (data.sdp) {
+      if (data.sdp.type === "offer") {
+        if (entry) closePeer(from);
+        entry = createPeer(from, false);
+
+        await entry.pc.setRemoteDescription(data.sdp);
+        await flushQueue(entry);
+
+        const answer = await entry.pc.createAnswer();
+        await entry.pc.setLocalDescription(answer);
+        socket.emit("vr-signal", { to: from, data: { sdp: entry.pc.localDescription } });
+      } else if (data.sdp.type === "answer" && entry) {
+        await entry.pc.setRemoteDescription(data.sdp);
+        await flushQueue(entry);
+      }
+    } else if (data.ice && entry) {
+      if (entry.pc.remoteDescription) await entry.pc.addIceCandidate(data.ice).catch(() => {});
+      else entry.queue.push(data.ice);
+    }
+  } catch (error) {
+    console.warn("Signal error:", error);
+  }
+});
+
+socket.on("vr-system", (d) => logLine("sys", d.text));
+socket.on("vr-message", (d) => logLine("msg", d.text, d.sid === mySid ? "You" : d.name));
+socket.on("vr-error", (d) => { if (!inRoom) stopMic(); setStatus(d.message); alert(d.message); });
+socket.on("vr-kicked", (d) => { leaveLocal(d.message); alert(d.message); });
+socket.on("vr-closed", (d) => { leaveLocal(d.message); alert(d.message); });
+socket.on("vr-left", () => {});
+socket.on("report-ack", () => logLine("sys", "✅ Thanks, your report was sent."));
+socket.on("banned", (d) => { leaveLocal("Temporarily blocked for about " + ((d && d.minutes) || 60) + " minutes after several reports."); });
+
+// ---------- buttons ----------
+
+function nickname() {
+  const n = $("nick").value.trim();
+  if (!n) { setStatus("Please enter a nickname first"); $("nick").focus(); return ""; }
+  try { localStorage.setItem("tts_nick", n); } catch (e) {}
+  return n;
+}
+
+async function joinRoom(code, password) {
+  const username = nickname();
+  if (!username) return;
+  if (!socket.connected) return setStatus("Server not connected yet...");
+
+  await startMic();
+  socket.emit("vr-join", { room: code, username, cid, password });
+}
+
+$("joinCode").addEventListener("click", () => {
+  const code = $("codeIn").value.trim();
+  if (code.length !== 6) return setStatus("Enter the 6 character room code");
+  joinRoom(code, $("passIn").value);
+});
+
+$("create").addEventListener("click", async () => {
+  const username = nickname();
+  if (!username) return;
+  if (!socket.connected) return setStatus("Server not connected yet...");
+
+  await startMic();
+
+  socket.emit("vr-create", {
+    username, cid,
+    name: $("rName").value.trim(),
+    max: Number($("rMax").value),
+    password: $("rPass").value,
+    isPublic: $("rPublic").checked
+  });
+});
+
+$("refresh").addEventListener("click", () => socket.emit("vr-list"));
+setInterval(() => { if (!inRoom && socket.connected) socket.emit("vr-list"); }, 15000);
+
+$("micBtn").addEventListener("click", () => {
+  if (forcedMuted) return setStatus("The room leader muted you");
+  micOn = !micOn;
+  applyMic();
+  socket.emit("vr-mic", { on: micOn });
+});
+
+$("leaveBtn").addEventListener("click", () => {
+  socket.emit("vr-leave");
+  leaveLocal("Left the room");
+  history.replaceState(null, "", location.pathname);
+});
+
+$("share").addEventListener("click", async () => {
+  if (!room) return;
+  const link = location.origin + location.pathname + "?room=" + room.id;
+
+  try {
+    if (navigator.share) await navigator.share({ title: "Join my voice room", url: link });
+    else await navigator.clipboard.writeText(link);
+    setStatus("Link copied ✅");
+  } catch (e) {
+    setStatus("Room code: " + room.id);
+  }
+});
+
+$("lockBtn").addEventListener("click", () => socket.emit("vr-admin", { action: room && room.locked ? "unlock" : "lock" }));
+$("muteAll").addEventListener("click", () => socket.emit("vr-admin", { action: "muteall" }));
+$("unmuteAll").addEventListener("click", () => socket.emit("vr-admin", { action: "unmuteall" }));
+$("newMutedBtn").addEventListener("click", () => socket.emit("vr-admin", { action: "newmuted", value: !(room && room.newMuted) }));
+$("renameBtn").addEventListener("click", () => {
+  const name = prompt("New room name:", room ? room.name : "");
+  if (name) socket.emit("vr-admin", { action: "rename", value: name });
+});
+$("closeBtn").addEventListener("click", () => { if (confirm("Close the room for everyone?")) socket.emit("vr-admin", { action: "close" }); });
+
+function sendMsg() {
+  const t = $("msgIn").value.trim();
+  if (!t || !inRoom) return;
+  socket.emit("vr-message", { text: t });
+  $("msgIn").value = "";
+}
+$("msgBtn").addEventListener("click", sendMsg);
+$("msgIn").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); sendMsg(); } });
+
+$("rSend").addEventListener("click", () => {
+  if (reportSid) socket.emit("vr-report", { sid: reportSid, reason: $("rReason").value });
+  reportSid = null;
+  $("rDlg").close();
+});
+$("rCancel").addEventListener("click", () => $("rDlg").close());
+</script>
+</body>
+</html>
