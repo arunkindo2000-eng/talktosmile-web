@@ -58,6 +58,9 @@ dialog::backdrop{background:rgba(0,0,0,.65)}.dr{display:flex;gap:10px;margin-top
 <h2>Your nickname</h2>
 <input type="text" id="nick" maxlength="20" placeholder="Enter your username" autocomplete="off">
 
+<h2>Common rooms (always open)</h2>
+<div id="commonList"><p class="note">Loading rooms...</p></div>
+
 <h2>Public rooms</h2>
 <div id="roomList"><p class="note">Loading rooms...</p></div>
 <button class="btn alt sm" id="refresh" type="button">↻ Refresh</button>
@@ -69,18 +72,19 @@ dialog::backdrop{background:rgba(0,0,0,.65)}.dr{display:flex;gap:10px;margin-top
 <h2>Create your own room</h2>
 <input type="text" id="rName" maxlength="30" placeholder="Room name" autocomplete="off">
 <div class="row2">
-<select id="rMax" aria-label="Maximum people"><option value="3">Up to 3</option><option value="4">Up to 4</option><option value="6" selected>Up to 6</option><option value="8">Up to 8</option></select>
+<select id="rMax" aria-label="Maximum people"><option value="3">Up to 3</option><option value="4">Up to 4</option><option value="6" selected>Up to 6</option><option value="8">Up to 8</option><option value="10">Up to 10</option><option value="12">Up to 12</option><option value="15">Up to 15</option><option value="20">Up to 20</option></select>
 <input type="password" id="rPass" maxlength="40" placeholder="Password (optional)" autocomplete="off">
 </div>
 <label class="chk"><input type="checkbox" id="rPublic" checked> Show in the public list</label>
 <button class="btn" id="create" type="button">Create room →</button>
-<p class="note">You will be the room leader and can mute, remove or ban people, lock the room and protect it with a password. 18+ only. Never share personal information. Allow microphone access when asked.</p>
+<p class="note">You will be the room leader and can mute, remove or ban people, lock the room and protect it with a password. Up to 8 people can speak at the same time, the others listen and can join the stage when there is space. 18+ only. Never share personal information.</p>
 </section>
 
 <section id="room" hidden>
 <div class="rh"><b id="rTitle"></b><span class="code" id="rCode"></span><button class="btn alt sm" id="share" type="button">🔗 Copy link</button></div>
 <div id="members"></div>
-<div class="ctl"><button class="btn" id="micBtn" type="button">🎙 Mic on</button><button class="btn red" id="leaveBtn" type="button">Leave</button></div>
+<p class="note" id="stageInfo" style="margin:0 0 8px"></p>
+<div class="ctl"><button class="btn" id="stageBtn" type="button">🎤 Join stage</button><button class="btn alt" id="micBtn" type="button">🎙 Mic on</button><button class="btn red" id="leaveBtn" type="button">Leave</button></div>
 
 <div id="adminBar" hidden>
 <p>👑 Leader controls</p>
@@ -146,13 +150,13 @@ let mySid = "";
 let myRole = "member";
 let room = null;
 let members = [];
-let peers = new Map();       // socket id -> { pc, queue, audio }
+let peers = new Map();       // socket id -> { pc, queue, audio, token }
 let localStream = null;
 let micOn = true;
-let forcedMuted = false;
 let reportSid = null;
 
 const setStatus = (t) => { $("status").textContent = "Status: " + t; };
+const meMember = () => members.find((m) => m.sid === mySid);
 
 // ---------- microphone ----------
 
@@ -173,27 +177,42 @@ function stopMic() {
 }
 
 function applyMic() {
-  forcedMuted = Boolean(members.find((m) => m.sid === mySid && m.muted));
+  const me = meMember();
+  const speaker = Boolean(me && me.speaker);
+  const forced = Boolean(me && me.muted);
 
   if (localStream) {
-    localStream.getAudioTracks().forEach((t) => { t.enabled = micOn && !forcedMuted; });
+    localStream.getAudioTracks().forEach((t) => { t.enabled = speaker && micOn && !forced; });
   }
 
-  $("micBtn").textContent = forcedMuted ? "🔇 Muted by leader" : micOn ? "🎙 Mic on" : "🎙 Mic off";
+  const mic = $("micBtn");
+  mic.hidden = !speaker;
+  mic.textContent = forced ? "🔇 Muted by leader" : micOn ? "🎙 Mic on" : "🎙 Mic off";
+
+  const stage = $("stageBtn");
+  const full = room ? room.speakers >= room.stage : false;
+  stage.textContent = speaker ? "🎧 Leave stage" : full ? "🎤 Stage full" : "🎤 Join stage";
+  stage.disabled = !speaker && full;
+
+  $("stageInfo").textContent = room
+    ? `🎤 ${room.speakers}/${room.stage} on stage · 👥 ${room.count}/${room.max} in the room` + (room.max > room.stage ? " · others listen" : "")
+    : "";
 }
 
-// ---------- WebRTC (one connection per other person) ----------
+// ---------- WebRTC (the server tells us who to connect to) ----------
 
-function createPeer(sid, initiator) {
+function createPeer(sid, initiator, token) {
   const pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
-  const entry = { pc, queue: [], audio: null };
+  const entry = { pc, queue: [], audio: null, token };
   peers.set(sid, entry);
 
-  if (localStream) localStream.getTracks().forEach((t) => pc.addTrack(t, localStream));
+  const me = meMember();
+
+  if (me && me.speaker && localStream) localStream.getTracks().forEach((t) => pc.addTrack(t, localStream));
   else if (initiator) pc.addTransceiver("audio", { direction: "recvonly" });
 
   pc.onicecandidate = (e) => {
-    if (e.candidate) socket.emit("vr-signal", { to: sid, data: { ice: e.candidate } });
+    if (e.candidate) socket.emit("vr-signal", { to: sid, token, data: { ice: e.candidate } });
   };
 
   pc.ontrack = (e) => {
@@ -210,18 +229,7 @@ function createPeer(sid, initiator) {
     applyRemoteMutes();
   };
 
-  pc.onconnectionstatechange = () => {
-    if (pc.connectionState === "failed") closePeer(sid);
-  };
-
   return entry;
-}
-
-async function callPeer(sid) {
-  const entry = createPeer(sid, true);
-  const offer = await entry.pc.createOffer();
-  await entry.pc.setLocalDescription(offer);
-  socket.emit("vr-signal", { to: sid, data: { sdp: entry.pc.localDescription } });
 }
 
 async function flushQueue(entry) {
@@ -255,10 +263,7 @@ function applyRemoteMutes() {
 
 // ---------- screens ----------
 
-function showRoom() {
-  $("lobby").hidden = true;
-  $("room").hidden = false;
-}
+function showRoom() { $("lobby").hidden = true; $("room").hidden = false; }
 
 function showLobby() {
   $("room").hidden = true;
@@ -308,14 +313,18 @@ function actionsFor(m) {
 
   if (admin || (mod && m.role === "member")) {
     list.push([m.muted ? "unmute" : "mute", m.muted ? "Unmute" : "Mute"]);
+    if (m.speaker) list.push(["listener", "Move to listeners"]);
     list.push(["kick", "Remove from room"]);
   }
 
   if (admin) {
     list.push(["ban", "Ban from room"]);
-    if (m.role === "member") list.push(["mod", "Make moderator"]);
-    if (m.role === "mod") list.push(["unmod", "Remove moderator"]);
-    list.push(["transfer", "Make leader"]);
+
+    if (!room.common) {
+      if (m.role === "member") list.push(["mod", "Make moderator"]);
+      if (m.role === "mod") list.push(["unmod", "Remove moderator"]);
+      list.push(["transfer", "Make leader"]);
+    }
   }
 
   list.push(["report", "Report"]);
@@ -331,14 +340,17 @@ function renderRoom() {
   const box = $("members");
   box.textContent = "";
 
-  for (const m of members) {
+  // Speakers first, then listeners.
+  const ordered = [...members].sort((a, b) => Number(b.speaker) - Number(a.speaker));
+
+  for (const m of ordered) {
     const row = document.createElement("div");
     row.className = "m" + (m.sid === mySid ? " me" : "");
 
     const mic = document.createElement("span");
     mic.className = "mic";
-    mic.textContent = m.muted ? "🔇" : m.mic ? "🎙" : "🤐";
-    mic.title = m.muted ? "Muted by the leader" : m.mic ? "Mic on" : "Mic off";
+    mic.textContent = !m.speaker ? "🎧" : m.muted ? "🔇" : m.mic ? "🎤" : "🤐";
+    mic.title = !m.speaker ? "Listening" : m.muted ? "Muted by the leader" : m.mic ? "Mic on" : "Mic off";
 
     const name = document.createElement("span");
     name.className = "n";
@@ -352,7 +364,7 @@ function renderRoom() {
     if (m.role !== "member") {
       const badge = document.createElement("span");
       badge.className = "badge";
-      badge.textContent = m.role === "admin" ? "👑 Leader" : "🛡 Mod";
+      badge.textContent = m.role === "admin" ? (room.common ? "🛡 Owner" : "👑 Leader") : "🛡 Mod";
       row.appendChild(badge);
     }
 
@@ -376,10 +388,13 @@ function renderRoom() {
     box.appendChild(row);
   }
 
-  const admin = myRole === "admin";
-  $("adminBar").hidden = !admin;
+  // Custom rooms show leader controls. Common rooms only use the menu next to a name.
+  $("adminBar").hidden = !(myRole === "admin" && !room.common);
   $("lockBtn").textContent = room.locked ? "🔓 Unlock room" : "🔒 Lock room";
   $("newMutedBtn").textContent = "New people join muted: " + (room.newMuted ? "on" : "off");
+
+  const me = meMember();
+  if (me && !me.speaker) stopMic();   // listeners do not need the microphone
 
   applyMic();
   applyRemoteMutes();
@@ -412,40 +427,47 @@ socket.on("disconnect", () => {
   if (inRoom) leaveLocal("Connection lost. Please join the room again.");
 });
 
-socket.on("vr-rooms", (list) => {
-  const box = $("roomList");
-  box.textContent = "";
+function roomRow(r) {
+  const row = document.createElement("div");
+  row.className = "rl";
 
-  if (!list.length) {
+  const b = document.createElement("b");
+  b.textContent = r.name + (r.protected ? " 🔑" : "") + (r.locked ? " 🔒" : "");
+  const s = document.createElement("small");
+  s.textContent = `👥 ${r.count}/${r.max} · 🎤 ${r.speakers}`;
+
+  const j = document.createElement("button");
+  j.type = "button";
+  j.className = "btn sm";
+  j.textContent = "Join";
+  j.disabled = r.locked || r.count >= r.max;
+  j.addEventListener("click", () => joinRoom(r.id, r.protected ? prompt("This room needs a password:") || "" : "", r.common));
+
+  row.append(b, s, j);
+  return row;
+}
+
+socket.on("vr-rooms", (list) => {
+  const common = $("commonList");
+  const open = $("roomList");
+  common.textContent = "";
+  open.textContent = "";
+
+  list.filter((r) => r.common).forEach((r) => common.appendChild(roomRow(r)));
+
+  const custom = list.filter((r) => !r.common);
+
+  if (!custom.length) {
     const p = document.createElement("p");
     p.className = "note";
     p.textContent = "No public rooms right now. Create one below!";
-    box.appendChild(p);
-    return;
-  }
-
-  for (const r of list) {
-    const row = document.createElement("div");
-    row.className = "rl";
-
-    const b = document.createElement("b");
-    b.textContent = r.name + (r.protected ? " 🔑" : "") + (r.locked ? " 🔒" : "");
-    const s = document.createElement("small");
-    s.textContent = `${r.count}/${r.max}`;
-
-    const j = document.createElement("button");
-    j.type = "button";
-    j.className = "btn sm";
-    j.textContent = "Join";
-    j.disabled = r.locked || r.count >= r.max;
-    j.addEventListener("click", () => joinRoom(r.id, r.protected ? prompt("This room needs a password:") || "" : ""));
-
-    row.append(b, s, j);
-    box.appendChild(row);
+    open.appendChild(p);
+  } else {
+    custom.forEach((r) => open.appendChild(roomRow(r)));
   }
 });
 
-socket.on("vr-joined", async (d) => {
+socket.on("vr-joined", (d) => {
   inRoom = true;
   mySid = d.you.sid;
   myRole = d.you.role;
@@ -459,49 +481,56 @@ socket.on("vr-joined", async (d) => {
   if (new URLSearchParams(location.search).get("room") !== room.id) {
     history.replaceState(null, "", "?room=" + room.id);
   }
-
-  // The newcomer calls everybody who is already here.
-  for (const m of members) {
-    if (m.sid !== mySid) await callPeer(m.sid).catch(() => {});
-  }
 });
 
 socket.on("vr-members", (d) => {
   room = d.room;
   members = d.members;
 
-  const me = members.find((m) => m.sid === mySid);
+  const me = meMember();
   if (me) myRole = me.role;
-
-  for (const sid of [...peers.keys()]) {
-    if (!members.some((m) => m.sid === sid)) closePeer(sid);
-  }
 
   renderRoom();
 });
 
-socket.on("vr-signal", async ({ from, data }) => {
-  if (!inRoom || !data) return;
+// The server tells us to connect to (or drop) another person.
+socket.on("vr-link", async ({ peer, initiator, token }) => {
+  if (!inRoom) return;
+
+  closePeer(peer);
+  const entry = createPeer(peer, initiator, token);
+
+  if (initiator) {
+    try {
+      const offer = await entry.pc.createOffer();
+      await entry.pc.setLocalDescription(offer);
+      socket.emit("vr-signal", { to: peer, token, data: { sdp: entry.pc.localDescription } });
+    } catch (error) {
+      console.warn("Offer failed:", error);
+    }
+  }
+});
+
+socket.on("vr-unlink", ({ peer }) => closePeer(peer));
+
+socket.on("vr-signal", async ({ from, token, data }) => {
+  const entry = peers.get(from);
+  if (!inRoom || !entry || entry.token !== token || !data) return;
 
   try {
-    let entry = peers.get(from);
-
     if (data.sdp) {
       if (data.sdp.type === "offer") {
-        if (entry) closePeer(from);
-        entry = createPeer(from, false);
-
         await entry.pc.setRemoteDescription(data.sdp);
         await flushQueue(entry);
 
         const answer = await entry.pc.createAnswer();
         await entry.pc.setLocalDescription(answer);
-        socket.emit("vr-signal", { to: from, data: { sdp: entry.pc.localDescription } });
-      } else if (data.sdp.type === "answer" && entry) {
+        socket.emit("vr-signal", { to: from, token, data: { sdp: entry.pc.localDescription } });
+      } else if (data.sdp.type === "answer") {
         await entry.pc.setRemoteDescription(data.sdp);
         await flushQueue(entry);
       }
-    } else if (data.ice && entry) {
+    } else if (data.ice) {
       if (entry.pc.remoteDescription) await entry.pc.addIceCandidate(data.ice).catch(() => {});
       else entry.queue.push(data.ice);
     }
@@ -528,19 +557,21 @@ function nickname() {
   return n;
 }
 
-async function joinRoom(code, password) {
+// Common rooms start as a listener (no microphone needed). Other rooms start on stage if the microphone is allowed.
+async function joinRoom(code, password, listenOnly) {
   const username = nickname();
   if (!username) return;
   if (!socket.connected) return setStatus("Server not connected yet...");
 
-  await startMic();
-  socket.emit("vr-join", { room: code, username, cid, password });
+  if (!listenOnly) await startMic();
+
+  socket.emit("vr-join", { room: code, username, cid, password, listen: Boolean(listenOnly) || !localStream });
 }
 
 $("joinCode").addEventListener("click", () => {
   const code = $("codeIn").value.trim();
   if (code.length !== 6) return setStatus("Enter the 6 character room code");
-  joinRoom(code, $("passIn").value);
+  joinRoom(code, $("passIn").value, false);
 });
 
 $("create").addEventListener("click", async () => {
@@ -555,15 +586,33 @@ $("create").addEventListener("click", async () => {
     name: $("rName").value.trim(),
     max: Number($("rMax").value),
     password: $("rPass").value,
-    isPublic: $("rPublic").checked
+    isPublic: $("rPublic").checked,
+    listen: !localStream
   });
 });
 
 $("refresh").addEventListener("click", () => socket.emit("vr-list"));
 setInterval(() => { if (!inRoom && socket.connected) socket.emit("vr-list"); }, 15000);
 
+$("stageBtn").addEventListener("click", async () => {
+  const me = meMember();
+  if (!me) return;
+
+  if (me.speaker) {
+    socket.emit("vr-stage", { speaker: false });
+    return;
+  }
+
+  await startMic();
+  if (!localStream) return setStatus("Allow the microphone to speak on stage");
+
+  socket.emit("vr-stage", { speaker: true });
+});
+
 $("micBtn").addEventListener("click", () => {
-  if (forcedMuted) return setStatus("The room leader muted you");
+  const me = meMember();
+  if (me && me.muted) return setStatus("The room leader muted you");
+
   micOn = !micOn;
   applyMic();
   socket.emit("vr-mic", { on: micOn });
