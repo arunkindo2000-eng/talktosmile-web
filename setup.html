@@ -80,7 +80,7 @@ select:focus{border-color:var(--a)}
 var M={
 text:{i:'💬',t:'Text Chat',s:'Chat with strangers through instant messages.',b:'START TEXT CHAT →'},
 voice:{i:'🎙️',t:'Voice Chat',s:'Talk with strangers using your voice. You can also send text messages during the call.',b:'START VOICE CHAT →'},
-video:{i:'🎥',t:'Video Chat',s:'Face-to-face chat is coming soon.',b:'COMING SOON'}
+video:{i:'🎥',t:'Video Chat',s:'Meet face to face. Video starts only when both of you agree, and the other video stays blurred until you tap Show.',b:'START VIDEO CHAT →'}
 };
 var mode=new URLSearchParams(location.search).get('mode');
 if(!M[mode])mode='text';
@@ -97,7 +97,6 @@ var grp=document.querySelector('input[value=group]');
 if(mode!=='video'&&grp){var gl=grp.closest('label');grp.disabled=false;gl.classList.remove('off');var gb=gl.querySelector('.badge');if(gb)gb.remove();}
 var go=document.getElementById('go');
 go.textContent=m.b;
-if(mode==='video')go.disabled=true;
 go.addEventListener('click',function(){
 var type=document.querySelector('input[name=type]:checked').value;
 var c=document.getElementById('country').value;
